@@ -13,6 +13,8 @@ htmlcov/
 venv/
 env/
 ENV/
+.flowmo-test/
+vendor/
 .env
 .env.*
 

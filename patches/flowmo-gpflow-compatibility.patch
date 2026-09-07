@@ -1,0 +1,31 @@
+diff --git a/GP/kernels.py b/GP/kernels.py
+index e8f8520..0a8db39 100644
+--- a/GP/kernels.py
++++ b/GP/kernels.py
+@@ -69,7 +69,7 @@ class SSK(gpflow.kernels.Kernel):
+         self.logistic_gap = tfb.Chain(
+             [tfb.Shift(tf.cast(0, tf.float64))(tfb.Scale(tf.cast(1, tf.float64))), tfb.Sigmoid()])
+         self.logisitc_match = tfb.Chain(
+-            [tfb.AffineScalar(shift=tf.cast(0, tf.float64), scale=tf.cast(1, tf.float64)), tfb.Sigmoid()])
++            [tfb.Identity(), tfb.Sigmoid()])
+         self.gap_decay_param = gpflow.Parameter(gap_decay, transform=self.logistic_gap, name="gap_decay")
+         self.match_decay_param = gpflow.Parameter(match_decay, transform=self.logisitc_match, name="match_decay")
+ 
+@@ -116,7 +116,7 @@ class SSK(gpflow.kernels.Kernel):
+         # pad until all have length of self.maxlen
+         # turn into one-hot  i.e. shape (# strings, #characters+1, alphabet size)
+         # tf.strings.bytes_split alternatively
+-        X1 = tf.strings.split(tf.squeeze(X1, 1)).to_tensor("PAD", shape=[None, self.maxlen])
++        X1 = tf.strings.bytes_split(tf.squeeze(X1, 1)).to_tensor("PAD", shape=[None, self.maxlen])
+         X1 = self.table.lookup(X1)
+         # keep track of original input sizes
+         X1_shape = tf.shape(X1)[0]
+@@ -127,7 +127,7 @@ class SSK(gpflow.kernels.Kernel):
+             self.symmetric = True
+         else:
+             self.symmetric = False
+-            X2 = tf.strings.split(tf.squeeze(X2, 1)).to_tensor("PAD", shape=[None, self.maxlen])
++            X2 = tf.strings.bytes_split(tf.squeeze(X2, 1)).to_tensor("PAD", shape=[None, self.maxlen])
+             X2 = self.table.lookup(X2)
+             X2_shape = tf.shape(X2)[0]
+             X2 = tf.one_hot(X2, self.alphabet_size + 1, dtype=tf.float64)
