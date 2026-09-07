@@ -1,0 +1,3 @@
+[submodule "external/inverse-design-2d-perovskites"]
+	path = external/inverse-design-2d-perovskites
+	url = https://github.com/yongxinlyu/inverse-design-2d-perovskites.git
