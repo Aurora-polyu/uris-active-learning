@@ -1,0 +1,3 @@
+# These hash-pinned compatibility inputs must retain their canonical LF bytes.
+patches/flowmo-gpflow-compatibility.patch text eol=lf
+requirements-flowmo.txt text eol=lf
