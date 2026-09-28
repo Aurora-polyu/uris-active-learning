@@ -1,0 +1,213 @@
+{
+  "failure_reasons": [],
+  "pilot_status": "pass",
+  "run_id": "20260928T033231Z_694753cc8226",
+  "schema_version": "flowmo-pilot-256-metrics-v1",
+  "targets": {
+    "HOMO": {
+      "final_loss": -28.7902369994261,
+      "initial_constant_mean_z": 5.898059818321144e-17,
+      "initial_gap_decay": 0.46,
+      "initial_likelihood_variance_z2": 0.009999999999999998,
+      "initial_loss": -8.434123415873842,
+      "initial_match_decay": 0.99,
+      "latent_variance_ev2_max": 0.2864100908308789,
+      "latent_variance_ev2_min": 0.0052011913735499704,
+      "learned_constant_mean_z": 0.33676025950299426,
+      "learned_gap_decay": 0.29188306511650935,
+      "learned_likelihood_variance_ev2": 0.016066255763018716,
+      "learned_likelihood_variance_z2": 0.006795899144002135,
+      "learned_match_decay": 0.8597303004788651,
+      "mae_ev": 0.17814845371874258,
+      "n_test": 648,
+      "n_train": 256,
+      "nan_inf_counts": {
+        "inputs": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "intervals": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "kernel_matrices": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "losses": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "metrics": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "parameters": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "predictive_means": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "predictive_variances": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "standard_deviations": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "test_targets": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "training_targets": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        }
+      },
+      "negative_variance_counts": {
+        "latent": {
+          "material": 0,
+          "roundoff_clamped": 0
+        },
+        "predictive": {
+          "material": 0,
+          "roundoff_clamped": 0
+        }
+      },
+      "optimization_runtime_seconds": 1797.156,
+      "optimizer_fun": -28.7902369994261,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "optimizer_nfev": 41,
+      "optimizer_nit": 27,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "predict_y_coverage_95": 0.9382716049382716,
+      "predict_y_covered_count": 608,
+      "predict_y_total_count": 648,
+      "prediction_runtime_seconds": 263.0159999999996,
+      "predictive_variance_ev2_max": 0.30247634659389766,
+      "predictive_variance_ev2_min": 0.021267447136568682,
+      "rmse_ev": 0.23733147121484544,
+      "target_mean_train_ev": -12.310152109375,
+      "target_std_train_ev": 1.5375663849505572,
+      "warnings": []
+    },
+    "LUMO": {
+      "final_loss": 2.9052708250405885,
+      "initial_constant_mean_z": 2.3245294578089215e-16,
+      "initial_gap_decay": 0.46,
+      "initial_likelihood_variance_z2": 0.009999999999999998,
+      "initial_loss": 28.84818465774117,
+      "initial_match_decay": 0.99,
+      "latent_variance_ev2_max": 0.19124103292070782,
+      "latent_variance_ev2_min": 0.004248702943325801,
+      "learned_constant_mean_z": -0.6456712279085057,
+      "learned_gap_decay": 0.926632799190216,
+      "learned_likelihood_variance_ev2": 0.01275736911757733,
+      "learned_likelihood_variance_z2": 0.008993825405804004,
+      "learned_match_decay": 0.44227563171885154,
+      "mae_ev": 0.15510290533601293,
+      "n_test": 648,
+      "n_train": 256,
+      "nan_inf_counts": {
+        "inputs": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "intervals": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "kernel_matrices": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "losses": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "metrics": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "parameters": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "predictive_means": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "predictive_variances": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "standard_deviations": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "test_targets": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        },
+        "training_targets": {
+          "nan": 0,
+          "neg_inf": 0,
+          "pos_inf": 0
+        }
+      },
+      "negative_variance_counts": {
+        "latent": {
+          "material": 0,
+          "roundoff_clamped": 0
+        },
+        "predictive": {
+          "material": 0,
+          "roundoff_clamped": 0
+        }
+      },
+      "optimization_runtime_seconds": 2474.3900000000003,
+      "optimizer_fun": 2.9052708250405885,
+      "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "optimizer_nfev": 46,
+      "optimizer_nit": 26,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "predict_y_coverage_95": 0.9305555555555556,
+      "predict_y_covered_count": 603,
+      "predict_y_total_count": 648,
+      "prediction_runtime_seconds": 267.9850000000006,
+      "predictive_variance_ev2_max": 0.20399840203828515,
+      "predictive_variance_ev2_min": 0.017006072060903134,
+      "rmse_ev": 0.21423279348509983,
+      "target_mean_train_ev": -7.5450399609375,
+      "target_std_train_ev": 1.1909906018801304,
+      "warnings": []
+    }
+  },
+  "warnings": []
+}

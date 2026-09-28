@@ -1,0 +1,209 @@
+{
+  "data": {
+    "n_test": 648,
+    "n_train": 256,
+    "target_mean_train_ev": -12.310152109375,
+    "target_std_train_ev": 1.5375663849505572,
+    "test_ids_sha256_ordered": "4af396c91d8ded4bc1e1be6baccb5899317fa2064fba4f66f79dd22848126cba",
+    "train_ids_sha256_ordered": "a2b4d2c47e4897874231286a4e6a04794c282e28fee1077c76c67ee6fbe0dedd"
+  },
+  "fixed_parameters": {
+    "alphabet": "()+-1234CFHN[]cnos",
+    "batch_size": 100,
+    "dtype": "float64",
+    "full_cov": false,
+    "full_output_cov": false,
+    "jitter": 1e-06,
+    "max_subsequence_length": 5,
+    "maxlen": 57
+  },
+  "initial_parameters": {
+    "constant_mean_z": 5.898059818321144e-17,
+    "gap_decay": 0.46,
+    "likelihood_variance_z2": 0.009999999999999998,
+    "match_decay": 0.99
+  },
+  "learned_parameters": {
+    "constant_mean_z": 0.33676025950299426,
+    "gap_decay": 0.29188306511650935,
+    "likelihood_variance_ev2": 0.016066255763018716,
+    "likelihood_variance_z2": 0.006795899144002135,
+    "match_decay": 0.8597303004788651
+  },
+  "model_classes": {
+    "kernel": "GP.kernels.SSK",
+    "likelihood": "gpflow.likelihoods.scalar_continuous.Gaussian",
+    "mean_function": "gpflow.functions.Constant",
+    "model": "gpflow.models.gpr.GPR"
+  },
+  "numerical_diagnostics": {
+    "exceptions": [],
+    "jitter": 1e-06,
+    "kernel_matrix_shape": [
+      256,
+      256
+    ],
+    "kernel_symmetry_max_abs": 0.0,
+    "kernel_unit_diagonal_max_abs": 0.0,
+    "variance_clamps": {
+      "latent": {
+        "material": 0,
+        "roundoff_clamped": 0
+      },
+      "predictive": {
+        "material": 0,
+        "roundoff_clamped": 0
+      }
+    },
+    "warnings": []
+  },
+  "optimization": {
+    "final_loss": -28.7902369994261,
+    "initial_loss": -8.434123415873842,
+    "optimizer_fun": -28.7902369994261,
+    "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "optimizer_nfev": 41,
+    "optimizer_nit": 27,
+    "optimizer_status": 0,
+    "optimizer_success": true,
+    "options": {
+      "compile": false,
+      "maxiter": 100,
+      "method": "L-BFGS-B default"
+    },
+    "runtime_seconds": 1797.156
+  },
+  "prediction_diagnostics": {
+    "latent_mean_shape": [
+      648,
+      1
+    ],
+    "latent_variance_ev2_max": 0.2864100908308789,
+    "latent_variance_ev2_min_raw": 0.0052011913735499704,
+    "latent_variance_shape": [
+      648,
+      1
+    ],
+    "mean_agreement_max_abs_ev": 0.0,
+    "nan_inf_counts": {
+      "inputs": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "intervals": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "kernel_matrices": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "losses": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "metrics": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "parameters": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "predictive_means": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "predictive_variances": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "standard_deviations": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "test_targets": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      },
+      "training_targets": {
+        "nan": 0,
+        "neg_inf": 0,
+        "pos_inf": 0
+      }
+    },
+    "negative_variance_counts": {
+      "latent": {
+        "material": 0,
+        "roundoff_clamped": 0
+      },
+      "predictive": {
+        "material": 0,
+        "roundoff_clamped": 0
+      }
+    },
+    "observation_mean_shape": [
+      648,
+      1
+    ],
+    "observation_variance_shape": [
+      648,
+      1
+    ],
+    "predictive_variance_ev2_max": 0.30247634659389766,
+    "predictive_variance_ev2_min_raw": 0.021267447136568682,
+    "runtime_seconds": 263.0159999999996
+  },
+  "run_id": "20260928T033231Z_694753cc8226",
+  "schema_version": "flowmo-pilot-256-model-summary-v1",
+  "status": "pass",
+  "target": "HOMO",
+  "trainable_parameters": [
+    {
+      "constrained_name": "gap_decay",
+      "dtype": "<dtype: 'float64'>",
+      "final_value": 0.29188306511650935,
+      "initial_value": 0.46,
+      "path": "kernel.gap_decay_param",
+      "shape": [],
+      "transform": "(0, 1) logistic"
+    },
+    {
+      "constrained_name": "match_decay",
+      "dtype": "<dtype: 'float64'>",
+      "final_value": 0.8597303004788651,
+      "initial_value": 0.99,
+      "path": "kernel.match_decay_param",
+      "shape": [],
+      "transform": "(0, 1) logistic"
+    },
+    {
+      "constrained_name": "likelihood_variance_z2",
+      "dtype": "<dtype: 'float64'>",
+      "final_value": 0.006795899144002135,
+      "initial_value": 0.009999999999999998,
+      "path": "likelihood.variance",
+      "shape": [],
+      "transform": "positive"
+    },
+    {
+      "constrained_name": "constant_mean_z",
+      "dtype": "<dtype: 'float64'>",
+      "final_value": 0.33676025950299426,
+      "initial_value": 5.898059818321144e-17,
+      "path": "mean_function.c",
+      "shape": [],
+      "transform": "identity"
+    }
+  ]
+}

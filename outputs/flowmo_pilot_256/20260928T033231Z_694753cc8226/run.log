@@ -1,0 +1,32 @@
+2026-09-28T03:32:31.782Z INFO RUN run_start run_id=20260928T033231Z_694753cc8226 requested_first_target=HOMO git_commit=694753cc82269bb21f35a073ab9c1e37f62de9f6 worktree_clean=True
+2026-09-28T03:32:31.831Z INFO RUN artifact_valid name=dataset path=data/processed/uris_molecules_v1.csv sha256=1c33cc7aba922e69a44eb1677a800c32fd740d6660d7eb4f50af67657e26bcbb row_count=3239
+2026-09-28T03:32:31.831Z INFO RUN artifact_valid name=pool path=data/splits/pool_ids_v1.csv sha256=f8789138cc84111ffefcb580235d8eb582edb550f5454f706cc02bd4b1a5ee54 row_count=2591
+2026-09-28T03:32:31.831Z INFO RUN artifact_valid name=test path=data/splits/test_ids_v1.csv sha256=8b545e243601acabd5f255fa01a1fc0c1d064291f1ab93057bc5a4fd8e0288f7 row_count=648
+2026-09-28T03:32:31.831Z INFO RUN artifact_valid name=pilot path=data/splits/pilot256_ids_v1.csv sha256=2d8f56daec6d564285d3525182c0e636820bb19cd503e0ffe4e173042c04f981 row_count=256
+2026-09-28T03:32:36.839Z INFO RUN artifact_write config.json
+2026-09-28T03:32:36.839Z INFO RUN environment={"architecture": "AMD64", "determinism_settings": {"OMP_NUM_THREADS": null, "TF_CUDNN_DETERMINISTIC": null, "TF_DETERMINISTIC_OPS": null}, "gpflow_default_float": "float64", "gpflow_default_jitter": 1e-06, "os": "Windows", "packages": {"gpflow": "2.9.2", "numpy": "1.26.4", "rdkit": "2024.3.6", "scipy": "1.17.1", "tensorflow": "2.16.1", "tensorflow_probability": "0.24.0"}, "platform": "Windows-10-10.0.26200-SP0", "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel", "python": "3.11.9", "visible_devices": ["CPU:/physical_device:CPU:0"]}
+2026-09-28T03:32:36.839Z INFO RUN frozen_configuration={"alphabet": "()+-1234CFHN[]cnos", "batch_size": 100, "constant_mean_rule": "gpflow.mean_functions.Constant(mean(y_train_standardized))", "gap_decay": 0.46, "initial_likelihood_variance_z2": 0.01, "kernel_class": "GP.kernels.SSK", "match_decay": 0.99, "max_subsequence_length": 5, "maxlen": 57, "model_class": "gpflow.models.GPR", "prediction": {"full_cov": false, "full_output_cov": false}, "trainable_parameter_paths": ["kernel.gap_decay_param", "kernel.match_decay_param", "likelihood.variance", "mean_function.c"]}
+2026-09-28T03:32:36.839Z INFO HOMO target_start
+2026-09-28T03:32:36.859Z INFO HOMO preprocessing mean_ev=-12.310152109375 std_ev=1.5375663849505572 ddof=0
+2026-09-28T03:33:01.164Z INFO HOMO kernel_check shape=(256, 256) symmetry_residual=0 diagonal_residual=0
+2026-09-28T03:33:25.098Z INFO HOMO optimization_start initial_loss=-8.4341234158738416 maxiter=100 compile=False
+2026-09-28T04:04:11.212Z INFO HOMO optimization_end final_loss=-28.790236999426099 runtime_seconds=1797.156000 success=True status=0 message=CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH nit=27 nfev=41
+2026-09-28T04:08:34.239Z INFO HOMO prediction_covariance_check latent_variance_ev2_range=[0.0052011913735499704,0.28641009083087893] predictive_variance_ev2_range=[0.021267447136568682,0.30247634659389766] mean_agreement_max_abs_ev=0
+2026-09-28T04:08:34.239Z INFO HOMO learned_parameters={"constant_mean_z": 0.33676025950299426, "gap_decay": 0.29188306511650935, "likelihood_variance_ev2": 0.016066255763018716, "likelihood_variance_z2": 0.006795899144002135, "match_decay": 0.8597303004788651}
+2026-09-28T04:08:34.239Z INFO HOMO prediction_end rows=648 predicted_mean_ev_range=[-17.526953465209179,-9.6149880838152608] rmse_ev=0.23733147121484544 mae_ev=0.17814845371874258 coverage=0.93827160493827155 runtime_seconds=263.016000
+2026-09-28T04:08:34.239Z INFO HOMO target_pass
+2026-09-28T04:08:34.239Z INFO LUMO target_start
+2026-09-28T04:08:34.239Z INFO LUMO preprocessing mean_ev=-7.5450399609375003 std_ev=1.1909906018801304 ddof=0
+2026-09-28T04:09:24.652Z INFO LUMO kernel_check shape=(256, 256) symmetry_residual=0 diagonal_residual=0
+2026-09-28T04:10:15.242Z INFO LUMO optimization_start initial_loss=28.848184657741172 maxiter=100 compile=False
+2026-09-28T04:52:19.677Z INFO LUMO optimization_end final_loss=2.9052708250405885 runtime_seconds=2474.390000 success=True status=0 message=CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH nit=26 nfev=46
+2026-09-28T04:56:47.671Z INFO LUMO prediction_covariance_check latent_variance_ev2_range=[0.0042487029433258012,0.19124103292070782] predictive_variance_ev2_range=[0.017006072060903134,0.20399840203828515] mean_agreement_max_abs_ev=0
+2026-09-28T04:56:47.671Z INFO LUMO learned_parameters={"constant_mean_z": -0.6456712279085057, "gap_decay": 0.926632799190216, "likelihood_variance_ev2": 0.01275736911757733, "likelihood_variance_z2": 0.008993825405804004, "match_decay": 0.44227563171885154}
+2026-09-28T04:56:47.671Z INFO LUMO prediction_end rows=648 predicted_mean_ev_range=[-12.530398625091696,-5.6629254916105118] rmse_ev=0.21423279348509983 mae_ev=0.15510290533601293 coverage=0.93055555555555558 runtime_seconds=267.985000
+2026-09-28T04:56:47.671Z INFO LUMO target_pass
+2026-09-28T04:56:47.687Z INFO HOMO artifact_write_valid predictions_homo.csv rows=648
+2026-09-28T04:56:47.723Z INFO LUMO artifact_write_valid predictions_lumo.csv rows=648
+2026-09-28T04:56:47.725Z INFO RUN artifact_write metrics.json
+2026-09-28T04:56:47.735Z INFO RUN artifact_post_write_validation file=config.json status=pass
+2026-09-28T04:56:47.735Z INFO RUN artifact_post_write_validation file=metrics.json status=pass
+2026-09-28T04:56:47.735Z INFO RUN run_end status=pass output=outputs/flowmo_pilot_256/20260928T033231Z_694753cc8226

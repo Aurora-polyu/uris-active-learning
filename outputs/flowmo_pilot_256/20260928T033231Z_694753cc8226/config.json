@@ -1,0 +1,149 @@
+{
+  "data": {
+    "artifacts": {
+      "dataset": {
+        "path": "data/processed/uris_molecules_v1.csv",
+        "row_count": 3239,
+        "sha256": "1c33cc7aba922e69a44eb1677a800c32fd740d6660d7eb4f50af67657e26bcbb"
+      },
+      "pilot": {
+        "path": "data/splits/pilot256_ids_v1.csv",
+        "row_count": 256,
+        "sha256": "2d8f56daec6d564285d3525182c0e636820bb19cd503e0ffe4e173042c04f981"
+      },
+      "pool": {
+        "path": "data/splits/pool_ids_v1.csv",
+        "row_count": 2591,
+        "sha256": "f8789138cc84111ffefcb580235d8eb582edb550f5454f706cc02bd4b1a5ee54"
+      },
+      "test": {
+        "path": "data/splits/test_ids_v1.csv",
+        "row_count": 648,
+        "sha256": "8b545e243601acabd5f255fa01a1fc0c1d064291f1ab93057bc5a4fd8e0288f7"
+      }
+    },
+    "columns": {
+      "homo": "HOMO",
+      "lumo": "LUMO",
+      "molecule_id": "identifier",
+      "smiles": "smiles_canonical"
+    },
+    "pilot_subset_selection": {
+      "method": "np.random.default_rng(20260907).choice",
+      "order": "retained frozen pool-file order",
+      "replace": false,
+      "runtime_resampling": false,
+      "size": 256
+    },
+    "split_seed": 20260907,
+    "split_version": "v1"
+  },
+  "environment": {
+    "architecture": "AMD64",
+    "determinism_settings": {
+      "OMP_NUM_THREADS": null,
+      "TF_CUDNN_DETERMINISTIC": null,
+      "TF_DETERMINISTIC_OPS": null
+    },
+    "gpflow_default_float": "float64",
+    "gpflow_default_jitter": 1e-06,
+    "os": "Windows",
+    "packages": {
+      "gpflow": "2.9.2",
+      "numpy": "1.26.4",
+      "rdkit": "2024.3.6",
+      "scipy": "1.17.1",
+      "tensorflow": "2.16.1",
+      "tensorflow_probability": "0.24.0"
+    },
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "python": "3.11.9",
+    "visible_devices": [
+      "CPU:/physical_device:CPU:0"
+    ]
+  },
+  "flowmo": {
+    "compatibility_patch": {
+      "path": "patches/flowmo-gpflow-compatibility.patch",
+      "sha256": "89db03262b25b30f61470cafca22308437d90210bf4a051095a686d1c5fcddcd"
+    },
+    "requirements_lock": {
+      "path": "requirements-flowmo.txt",
+      "sha256": "fbd4b379f7374850183c3b1cd1afdf1135bc80fe50ac8400ca04bf906cf962fd"
+    },
+    "source_commit": "924a4a2ed87a0aaef713131d8f003f8658e7798e"
+  },
+  "git": {
+    "commit": "694753cc82269bb21f35a073ab9c1e37f62de9f6",
+    "short_commit": "694753cc8226",
+    "worktree_clean": true
+  },
+  "model": {
+    "alphabet": "()+-1234CFHN[]cnos",
+    "batch_size": 100,
+    "constant_mean_rule": "gpflow.mean_functions.Constant(mean(y_train_standardized))",
+    "gap_decay": 0.46,
+    "initial_likelihood_variance_z2": 0.01,
+    "kernel_class": "GP.kernels.SSK",
+    "match_decay": 0.99,
+    "max_subsequence_length": 5,
+    "maxlen": 57,
+    "model_class": "gpflow.models.GPR",
+    "prediction": {
+      "full_cov": false,
+      "full_output_cov": false
+    },
+    "trainable_parameter_paths": [
+      "kernel.gap_decay_param",
+      "kernel.match_decay_param",
+      "likelihood.variance",
+      "mean_function.c"
+    ]
+  },
+  "optimization": {
+    "compile": false,
+    "maxiter": 100,
+    "method": "L-BFGS-B (GPflow/SciPy default)",
+    "optimizer_class": "gpflow.optimizers.Scipy",
+    "restart_policy": "one initialization and one optimization per target; no restart or tuning",
+    "stopping_policy": "all other GPflow/SciPy defaults"
+  },
+  "output": {
+    "directory": "outputs/flowmo_pilot_256/<run_id>",
+    "schemas": {
+      "config": "flowmo-pilot-256-config-v1",
+      "metrics": "flowmo-pilot-256-metrics-v1",
+      "model_summary": "flowmo-pilot-256-model-summary-v1",
+      "predictions": "flowmo-pilot-256-predictions-v1"
+    }
+  },
+  "preprocessing": {
+    "ddof": 0,
+    "dtype": "float64",
+    "inverse_transform_version": "flowmo-pilot-256-inverse-v1",
+    "mean_ev_formula": "mean_train_ev + std_train_ev * mean_z",
+    "training_labels_only": true,
+    "variance_ev2_formula": "std_train_ev^2 * variance_z"
+  },
+  "protocol_path": "docs/flowmo_pilot_256_protocol.md",
+  "randomness": {
+    "deterministic_operations": {
+      "OMP_NUM_THREADS": null,
+      "TF_CUDNN_DETERMINISTIC": null,
+      "TF_DETERMINISTIC_OPS": null
+    },
+    "model_randomness_used": false,
+    "numpy_model_seed": null,
+    "python_model_seed": null,
+    "subset_selection": "immutable committed artifact; selected once with default_rng(20260907)",
+    "tensorflow_model_seed": null
+  },
+  "run_id": "20260928T033231Z_694753cc8226",
+  "run_started_at_utc": "2026-09-28T03:32:31Z",
+  "schema_version": "flowmo-pilot-256-config-v1",
+  "tasks": [
+    "HOMO",
+    "LUMO"
+  ]
+}
