@@ -60,4 +60,4 @@ From the repository root, run:
 uv run --with rdkit python scripts/build_database.py
 ```
 
-The script reads only from `data/raw/`, writes the derived CSV to `data/processed/`, and regenerates this report. It used RDKit `2026.03.6` for this validation and fails before writing outputs if a critical integrity check fails.
+The script reads only from `data/raw/`, writes the derived CSV to `data/processed/`, and regenerates this report. Raw-input SHA-256 values are recorded for provenance; mismatches warn by default. Use `--strict-input-hashes` when reproducing a deliberately frozen build. Structural, row-count, join, and data sanity checks remain blocking.

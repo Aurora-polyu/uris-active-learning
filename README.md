@@ -31,6 +31,8 @@ It is retained under `external/inverse-design-2d-perovskites/` as a read-only re
 - `01-organic-genome.csv` — SHA-256 `8d8217346b7895fa1e606725c8b3921490241f461c4d33f352e8a62c55c50230`
 - `13-machine-learning-input-dataframe.csv` — SHA-256 `2e833fdc0213cf239cab49ee2a4c0e185f090e9e1a40b15d7f3f6195e9ec87fd`
 
+The database builder records actual raw-file hashes in its validation report and warns on reference-hash mismatches by default, so development builds can proceed after the structural and dataset sanity checks pass. Pass `--strict-input-hashes` to enforce the references for a deliberately frozen build.
+
 ## Method
 
 Initial scope:
@@ -70,6 +72,18 @@ Do not add targeted narrow-gap sampling, alternative representations, additional
 - `external/` — immutable upstream reference checkout
 - `data/raw/` — copied, immutable raw CSV inputs
 - `data/processed/` — future derived data only
-- `scripts/` — database construction and validation code
+- `scripts/` — database construction, validation, and FlowMO/AL-v1 runners
 - `docs/` — database validation report
-- `src/` and `tests/` — reserved for later work; no modelling or modelling-related analysis has been implemented
+- `tests/` — database, pilot, and AL-v1 contract tests
+
+## AL-v1 reproducibility and execution
+
+The committed files in `data/active_learning/v1/` are the canonical initial-set and random-order manifests, seed ledger, scientific/acquisition configurations, and manifest-generation environment. Create them once with `python scripts/freeze_al_v1.py --write-once`, then commit them before running AL-v1. The freezer refuses to replace existing artifacts. Exact seed replay is covered by regression tests under the recorded NumPy environment; the runner loads the committed manifests without regenerating them.
+
+Development runs are the default. Preflight checks structural integrity, manifest membership/order, tracked configuration files, and scientific settings. Reference hash mismatches and relevant working-tree edits are prominently warned and recorded while valid development runs continue. Run `python scripts/run_al_v1.py --preflight-only` for checks without fitting, or `python scripts/run_al_v1.py` to run both trajectories.
+
+Frozen-final runs require an explicit Git baseline and enforce reference hashes plus path-scoped execution-file integrity. Unrelated dirty files are allowed:
+
+```powershell
+python scripts/run_al_v1.py --mode frozen-final --reference-commit <commit>
+```

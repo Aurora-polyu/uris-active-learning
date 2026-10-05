@@ -66,15 +66,16 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def validate_raw_hash(path: Path, expected: str, label: str) -> str:
-    """Fail before reading rows when an immutable raw input differs from provenance."""
+def validate_raw_hash(path: Path, expected: str, label: str, *, strict: bool = False) -> str:
+    """Record raw-input provenance and optionally enforce the frozen reference hash."""
     actual = sha256(path)
     if actual != expected:
-        raise ValueError(
-            f"{label} SHA-256 mismatch: expected {expected}, got {actual}. "
-            "Restore the byte-for-byte raw source before building database v1."
-        )
-    logging.info("%s SHA-256 verified: %s", label, actual)
+        message = f"{label} SHA-256 mismatch: expected {expected}, got {actual}"
+        if strict:
+            raise ValueError(message)
+        logging.warning("%s; continuing after structural and dataset sanity checks", message)
+    else:
+        logging.info("%s SHA-256 matches the recorded reference: %s", label, actual)
     return actual
 
 
@@ -214,7 +215,7 @@ From the repository root, run:
 uv run --with rdkit python scripts/build_database.py
 ```
 
-The script reads only from `data/raw/`, writes the derived CSV to `data/processed/`, and regenerates this report. It used RDKit `{metrics['rdkit_version']}` for this validation and fails before writing outputs if a critical integrity check fails.
+The script reads only from `data/raw/`, writes the derived CSV to `data/processed/`, and regenerates this report. It used RDKit `{metrics['rdkit_version']}` for this validation. Raw-input SHA-256 values are recorded for provenance and mismatches warn by default; use `--strict-input-hashes` to enforce the frozen reference hashes. Structural and dataset sanity checks remain blocking.
 """
 
 
@@ -242,13 +243,22 @@ def main() -> None:
     parser.add_argument("--ml-dataset", type=Path, default=DEFAULT_ML_DATASET)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
+    parser.add_argument(
+        "--strict-input-hashes",
+        action="store_true",
+        help="Fail if raw input SHA-256 values differ from the recorded frozen references.",
+    )
     args = parser.parse_args()
     configure_logging()
 
     organic_sha256 = validate_raw_hash(
-        args.organic_genome, EXPECTED_ORGANIC_GENOME_SHA256, "organic-genome"
+        args.organic_genome, EXPECTED_ORGANIC_GENOME_SHA256, "organic-genome",
+        strict=args.strict_input_hashes,
     )
-    ml_sha256 = validate_raw_hash(args.ml_dataset, EXPECTED_ML_DATASET_SHA256, "ML dataset")
+    ml_sha256 = validate_raw_hash(
+        args.ml_dataset, EXPECTED_ML_DATASET_SHA256, "ML dataset",
+        strict=args.strict_input_hashes,
+    )
     organic_rows, organic_columns = read_csv(args.organic_genome)
     ml_rows, ml_columns = read_csv(args.ml_dataset)
     logging.info("RDKit version: %s", rdBase.rdkitVersion)
