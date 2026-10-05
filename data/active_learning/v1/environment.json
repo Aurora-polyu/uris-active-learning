@@ -1,0 +1,18 @@
+{
+  "architecture": "AMD64",
+  "device_policy": "CPU only",
+  "numpy_rng_version": "1.26.4",
+  "os": "Windows",
+  "packages": {
+    "gpflow": "2.9.2",
+    "numpy": "1.26.4",
+    "rdkit": "2024.3.6",
+    "scipy": "1.17.1",
+    "tensorflow": "2.16.1",
+    "tensorflow-probability": "0.24.0"
+  },
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "python": "3.11.9",
+  "schema_version": "al-v1-environment-v1"
+}

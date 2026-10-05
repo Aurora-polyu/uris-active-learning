@@ -33,6 +33,17 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "vendor" / "FlowMO"))
 
+try:  # support both `python scripts/run_flowmo_pilot_256.py` and package imports
+    from scripts.flowmo_gpr import (
+        ALPHABET, MAXLEN, GPRFitError, fit_target_gpr, inverse_mean_variance as _inverse_mean_variance,
+        predict_gpr, standardize_target as _standardize_target,
+    )
+except ImportError:  # pragma: no cover - exercised by direct script invocation
+    from flowmo_gpr import (
+        ALPHABET, MAXLEN, GPRFitError, fit_target_gpr, inverse_mean_variance as _inverse_mean_variance,
+        predict_gpr, standardize_target as _standardize_target,
+    )
+
 PROTOCOL = "docs/flowmo_pilot_256_protocol.md"
 ARTIFACTS = {
     "dataset": ("data/processed/uris_molecules_v1.csv", "1c33cc7aba922e69a44eb1677a800c32fd740d6660d7eb4f50af67657e26bcbb", 3239),
@@ -45,8 +56,6 @@ PATCH_SHA256 = "89db03262b25b30f61470cafca22308437d90210bf4a051095a686d1c5fcddcd
 LOCK_PATH = "requirements-flowmo.txt"
 LOCK_SHA256 = "fbd4b379f7374850183c3b1cd1afdf1135bc80fe50ac8400ca04bf906cf962fd"
 FLOWMO_COMMIT = "924a4a2ed87a0aaef713131d8f003f8658e7798e"
-ALPHABET = "()+-1234CFHN[]cnos"
-MAXLEN = 57
 TRAIN_COUNT = 256
 TEST_COUNT = 648
 CSV_FIELDS = [
@@ -167,22 +176,16 @@ def write_json(path: Path, document: dict[str, Any]) -> None:
 
 def standardize_target(y_train: np.ndarray) -> tuple[float, float, np.ndarray]:
     """Fit train-only float64 population statistics and return standardized labels."""
-    values = np.asarray(y_train, dtype=np.float64)
-    if values.ndim != 1 or not np.isfinite(values).all():
-        raise PilotError("Training labels must be a finite one-dimensional float64 array")
-    mean = float(np.mean(values, dtype=np.float64))
-    std = float(np.std(values, ddof=0, dtype=np.float64))
-    if not math.isfinite(std) or std <= 0:
-        raise PilotError("Training target standard deviation must be finite and positive")
-    return mean, std, (values - mean) / std
+    try:
+        return _standardize_target(y_train)
+    except GPRFitError as exc:
+        raise PilotError(str(exc)) from exc
 
 
 def inverse_mean_variance(
     mean_z: np.ndarray, variance_z: np.ndarray, mean_train: float, std_train: float
 ) -> tuple[np.ndarray, np.ndarray]:
-    mean_ev = mean_train + std_train * np.asarray(mean_z, dtype=np.float64)
-    variance_ev2 = (std_train**2) * np.asarray(variance_z, dtype=np.float64)
-    return mean_ev, variance_ev2
+    return _inverse_mean_variance(mean_z, variance_z, mean_train, std_train)
 
 
 def target_execution_order(first_target: str) -> tuple[str, str]:
@@ -300,6 +303,7 @@ def load_and_validate_data(*, verify_hashes: bool = True) -> dict[str, Any]:
     return {
         "artifact_records": records,
         "rows_by_id": by_id,
+        "pool_ids": pool_ids,
         "train_ids": train_ids,
         "test_ids": test_ids,
         "train_rows": train_rows,
@@ -486,18 +490,10 @@ def _parameter_records(model: Any, initial: dict[str, float]) -> tuple[dict[str,
 
 
 def _target_fit(target: str, data: dict[str, Any], run_id: str, logger: RunLogger, env: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None]:
-    import gpflow
-    import scipy
-    import tensorflow as tf
-    import tensorflow_probability as tfp
-    from GP.kernels import SSK
-
     logger.log("INFO", target, "target_start")
     train_rows, test_rows = data["train_rows"], data["test_rows"]
     train_smiles = [row["smiles_canonical"] for row in train_rows]
     test_smiles = [row["smiles_canonical"] for row in test_rows]
-    x_train = tf.constant(np.asarray(train_smiles, dtype=str).reshape(-1, 1))
-    x_test = tf.constant(np.asarray(test_smiles, dtype=str).reshape(-1, 1))
     y_train_raw = np.asarray([float(row[target]) for row in train_rows], dtype=np.float64)
     y_test_ev = np.asarray([float(row[target]) for row in test_rows], dtype=np.float64)
     nan_counts = {
@@ -510,78 +506,52 @@ def _target_fit(target: str, data: dict[str, Any], run_id: str, logger: RunLogge
     }
     if not np.isfinite(y_test_ev).all():
         raise PilotError(f"{target} test labels contain non-finite values")
-    mean_train, std_train, y_train_z = standardize_target(y_train_raw)
-    y_train = y_train_z.reshape(-1, 1).astype(np.float64)
-    if y_train.dtype != np.float64:
-        raise PilotError("Standardized target dtype is not float64")
-    logger.log("INFO", target, f"preprocessing mean_ev={mean_train:.17g} std_ev={std_train:.17g} ddof=0")
-
-    gpflow.config.set_default_float(np.float64)
-    if np.dtype(gpflow.config.default_float()) != np.dtype(np.float64):
-        raise PilotError("GPflow default dtype is not float64")
-    jitter = float(gpflow.config.default_jitter())
-    if not math.isclose(jitter, 1e-6, rel_tol=0.0, abs_tol=0.0):
-        raise PilotError(f"GPflow default jitter differs from frozen 1e-6: {jitter}")
-    kernel = SSK(
-        alphabet=list(ALPHABET), batch_size=100, gap_decay=0.46, match_decay=0.99,
-        max_subsequence_length=5, maxlen=57,
-    )
-    train_kernel = kernel.K(x_train).numpy()
+    logger.log("INFO", target, f"preprocessing target_labels={len(y_train_raw)} ddof=0")
+    try:
+        fit = fit_target_gpr(
+            train_smiles,
+            y_train_raw,
+            on_optimization_start=lambda loss: logger.log(
+                "INFO", target, f"optimization_start initial_loss={loss:.17g} maxiter=100 compile=False"
+            ),
+        )
+    except GPRFitError as exc:
+        raise PilotError(str(exc)) from exc
+    model = fit.model
+    kernel = model.kernel
+    train_kernel = fit.kernel_matrix
+    mean_train = fit.target_mean_ev
+    std_train = fit.target_std_ev
+    y_train = fit.y_train_standardized
+    jitter = fit.jitter
+    initial = fit.initial_parameters
+    final_params = fit.learned_parameters
+    param_records = fit.trainable_parameters
+    initial_loss = fit.initial_loss
+    final_loss = fit.final_loss
+    result = fit.optimizer_result
+    optimization_runtime = fit.optimization_runtime_seconds
+    target_warnings = list(fit.warnings)
     nan_counts["kernel_matrices"] = nan_inf_counts(train_kernel)
-    _assert_float64(train_kernel, "training kernel matrix")
     symmetry_residual = float(np.max(np.abs(train_kernel - train_kernel.T)))
     diagonal_residual = float(np.max(np.abs(np.diag(train_kernel) - 1.0)))
-    if symmetry_residual > 1e-12 or diagonal_residual > 1e-12:
-        raise PilotError(f"Training kernel validation failed (symmetry={symmetry_residual}, diagonal={diagonal_residual})")
+    logger.log("INFO", target, f"preprocessing mean_ev={mean_train:.17g} std_ev={std_train:.17g} ddof=0")
     logger.log("INFO", target, f"kernel_check shape={train_kernel.shape} symmetry_residual={symmetry_residual:.3g} diagonal_residual={diagonal_residual:.3g}")
-
-    mean_initial = float(np.mean(y_train, dtype=np.float64))
-    model = gpflow.models.GPR(
-        data=(x_train, y_train), kernel=kernel,
-        mean_function=gpflow.mean_functions.Constant(mean_initial), noise_variance=0.01,
-    )
-    if len(model.trainable_variables) != 4:
-        raise PilotError(f"Expected exactly four trainable model variables, got {len(model.trainable_variables)}")
-    initial = {
-        "gap_decay": _param_value(model.kernel.gap_decay_param),
-        "match_decay": _param_value(model.kernel.match_decay_param),
-        "likelihood_variance_z2": _param_value(model.likelihood.variance),
-        "constant_mean_z": _param_value(model.mean_function.c),
-    }
-    initial_loss_tensor = model.training_loss()
-    if initial_loss_tensor.dtype != tf.float64:
-        raise PilotError(f"Initial loss dtype is {initial_loss_tensor.dtype}; protocol requires float64")
-    initial_loss = _finite_float(initial_loss_tensor.numpy(), "initial loss")
-    logger.log("INFO", target, f"optimization_start initial_loss={initial_loss:.17g} maxiter=100 compile=False")
-    started_opt = time.monotonic()
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        result = gpflow.optimizers.Scipy().minimize(
-            model.training_loss, model.trainable_variables, options={"maxiter": 100}, compile=False,
-        )
-    optimization_runtime = time.monotonic() - started_opt
-    target_warnings = [f"Python warning: {item.category.__name__}: {item.message}" for item in caught]
     for warning in target_warnings:
         logger.log("WARNING", target, warning)
-    final_loss_tensor = model.training_loss()
-    if final_loss_tensor.dtype != tf.float64:
-        raise PilotError(f"Final loss dtype is {final_loss_tensor.dtype}; protocol requires float64")
-    final_loss = _finite_float(final_loss_tensor.numpy(), "final loss")
-    final_params, param_records = _parameter_records(model, initial)
     nan_counts["losses"] = nan_inf_counts(np.asarray([initial_loss, final_loss], dtype=np.float64))
     nan_counts["parameters"] = nan_inf_counts(np.asarray(list(final_params.values()), dtype=np.float64))
-    if not bool(result.success):
-        warning = f"Optimizer non-success status={getattr(result, 'status', None)} message={getattr(result, 'message', None)}"
-        target_warnings.append(warning)
-        logger.log("WARNING", target, warning)
     logger.log("INFO", target, f"optimization_end final_loss={final_loss:.17g} runtime_seconds={optimization_runtime:.6f} success={bool(result.success)} status={getattr(result, 'status', None)} message={getattr(result, 'message', None)} nit={getattr(result, 'nit', None)} nfev={getattr(result, 'nfev', None)}")
 
-    prediction_start = time.monotonic()
-    mean_f, variance_f = model.predict_f(x_test, full_cov=False, full_output_cov=False)
-    mean_y, variance_y = model.predict_y(x_test, full_cov=False, full_output_cov=False)
-    mean_f_np, variance_f_np = mean_f.numpy(), variance_f.numpy()
-    mean_y_np, variance_y_np = mean_y.numpy(), variance_y.numpy()
-    prediction_runtime = time.monotonic() - prediction_start
+    try:
+        prediction = predict_gpr(model, test_smiles, include_observation=True)
+    except GPRFitError as exc:
+        raise PilotError(str(exc)) from exc
+    mean_f_np = prediction.latent_mean_z
+    variance_f_np = prediction.latent_variance_z2
+    mean_y_np = prediction.observation_mean_z
+    variance_y_np = prediction.observation_variance_z2
+    prediction_runtime = prediction.runtime_seconds
     for label, values in (("latent mean", mean_f_np), ("latent variance", variance_f_np), ("observation mean", mean_y_np), ("observation variance", variance_y_np)):
         _assert_float64(values, label)
         if values.shape != (TEST_COUNT, 1):

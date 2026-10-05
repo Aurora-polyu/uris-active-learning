@@ -1,0 +1,53 @@
+{
+  "inputs": {
+    "al_protocol": {
+      "path": "docs/AL_v1_protocol.md",
+      "sha256": "97ef35c9beeec80aaa3181c842e9398d7c810791c47ac79085882a301b18af9c"
+    },
+    "dataset": {
+      "path": "data/processed/uris_molecules_v1.csv",
+      "row_count": 3239,
+      "sha256": "1c33cc7aba922e69a44eb1677a800c32fd740d6660d7eb4f50af67657e26bcbb"
+    },
+    "flowmo_patch": {
+      "path": "patches/flowmo-gpflow-compatibility.patch",
+      "sha256": "89db03262b25b30f61470cafca22308437d90210bf4a051095a686d1c5fcddcd"
+    },
+    "flowmo_pilot_protocol": {
+      "path": "docs/flowmo_pilot_256_protocol.md",
+      "sha256": "87ad0cf5c65516b1f4f449f8f9b6b9215c035c52695aae928913dcc1bc1a9ff4"
+    },
+    "flowmo_source": {
+      "commit": "924a4a2ed87a0aaef713131d8f003f8658e7798e"
+    },
+    "pool": {
+      "path": "data/splits/pool_ids_v1.csv",
+      "row_count": 2591,
+      "sha256": "f8789138cc84111ffefcb580235d8eb582edb550f5454f706cc02bd4b1a5ee54"
+    },
+    "requirements_lock": {
+      "path": "requirements-flowmo.txt",
+      "sha256": "fbd4b379f7374850183c3b1cd1afdf1135bc80fe50ac8400ca04bf906cf962fd"
+    },
+    "test": {
+      "path": "data/splits/test_ids_v1.csv",
+      "row_count": 648,
+      "sha256": "8b545e243601acabd5f255fa01a1fc0c1d064291f1ab93057bc5a4fd8e0288f7"
+    }
+  },
+  "manifests": {
+    "initial_count": 64,
+    "initial_set": "data/active_learning/v1/initial_set_ids.csv",
+    "random_order": "data/active_learning/v1/random_order_ids.csv",
+    "random_order_count": 2527
+  },
+  "rng": {
+    "bit_generator": "PCG64",
+    "numpy_version": "1.26.4"
+  },
+  "schema_version": "al-v1-seed-ledger-v1",
+  "seeds": {
+    "initial_set_seed": 2026092801,
+    "random_baseline_seed": 2026092802
+  }
+}

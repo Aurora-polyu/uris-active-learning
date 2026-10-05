@@ -1,0 +1,15 @@
+{
+  "batch_size": 64,
+  "candidate_set": "frozen pool minus current labelled IDs",
+  "final_budget_has_no_following_acquisition": true,
+  "formula": "sqrt(homo_std_ev^2 + lumo_std_ev^2)",
+  "random_baseline": {
+    "permutation_manifest": "data/active_learning/v1/random_order_ids.csv",
+    "sampling": "next batch of 64 in committed manifest order, without replacement"
+  },
+  "schema_version": "al-v1-acquisition-config-v1",
+  "selection": "top score descending, simultaneous batch",
+  "strategy": "joint HOMO/LUMO latent standard deviation in eV",
+  "tie_break": "ascending numeric molecule identifier for exactly equal scores",
+  "uncertainty_api": "predict_f"
+}

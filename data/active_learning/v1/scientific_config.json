@@ -1,0 +1,67 @@
+{
+  "data": {
+    "dataset_count": 3239,
+    "dataset_path": "data/processed/uris_molecules_v1.csv",
+    "molecule_id_column": "identifier",
+    "pool_count": 2591,
+    "pool_path": "data/splits/pool_ids_v1.csv",
+    "smiles_column": "smiles_canonical",
+    "targets": [
+      "HOMO",
+      "LUMO"
+    ],
+    "test_count": 648,
+    "test_path": "data/splits/test_ids_v1.csv"
+  },
+  "model": {
+    "alphabet": "()+-1234CFHN[]cnos",
+    "batch_size": 100,
+    "constant_mean": "trainable constant initialized from current standardized labels",
+    "flowmo_source_commit": "924a4a2ed87a0aaef713131d8f003f8658e7798e",
+    "gap_decay": 0.46,
+    "initial_likelihood_variance_z2": 0.01,
+    "jitter": 1e-06,
+    "kernel_class": "GP.kernels.SSK",
+    "match_decay": 0.99,
+    "max_subsequence_length": 5,
+    "maxlen": 57,
+    "model_class": "gpflow.models.GPR",
+    "prediction_full_cov": false,
+    "prediction_full_output_cov": false,
+    "targets_fit_separately": true,
+    "trainable_parameters": [
+      "kernel.gap_decay_param",
+      "kernel.match_decay_param",
+      "likelihood.variance",
+      "mean_function.c"
+    ]
+  },
+  "optimization": {
+    "compile": false,
+    "maxiter": 100,
+    "method": "L-BFGS-B default",
+    "optimizer": "gpflow.optimizers.Scipy",
+    "restarts": 0
+  },
+  "preprocessing": {
+    "dtype": "float64",
+    "mean_inverse_transform": "mean_train_ev + std_train_ev * mean_z",
+    "standard_deviation_ddof": 0,
+    "standardize_from_current_training_labels_only": true,
+    "variance_inverse_transform": "std_train_ev^2 * variance_z"
+  },
+  "protocol_path": "docs/AL_v1_protocol.md",
+  "schema_version": "al-v1-scientific-config-v1",
+  "trajectory": {
+    "batch_size": 64,
+    "budgets": [
+      64,
+      128,
+      192,
+      256
+    ],
+    "initial_count": 64,
+    "repetitions": 1,
+    "test_set_fixed": true
+  }
+}
