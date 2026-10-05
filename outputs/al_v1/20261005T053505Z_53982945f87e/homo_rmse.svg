@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18">HOMO RMSE vs labelled molecules</text>
+<line x1="78" y1="350.00" x2="732" y2="350.00" stroke="#e5e7eb"/>
+<text x="68" y="354.00" text-anchor="end" font-family="sans-serif" font-size="11">0</text>
+<line x1="78" y1="291.20" x2="732" y2="291.20" stroke="#e5e7eb"/>
+<text x="68" y="295.20" text-anchor="end" font-family="sans-serif" font-size="11">0.113</text>
+<line x1="78" y1="232.40" x2="732" y2="232.40" stroke="#e5e7eb"/>
+<text x="68" y="236.40" text-anchor="end" font-family="sans-serif" font-size="11">0.226</text>
+<line x1="78" y1="173.60" x2="732" y2="173.60" stroke="#e5e7eb"/>
+<text x="68" y="177.60" text-anchor="end" font-family="sans-serif" font-size="11">0.338</text>
+<line x1="78" y1="114.80" x2="732" y2="114.80" stroke="#e5e7eb"/>
+<text x="68" y="118.80" text-anchor="end" font-family="sans-serif" font-size="11">0.451</text>
+<line x1="78" y1="56.00" x2="732" y2="56.00" stroke="#e5e7eb"/>
+<text x="68" y="60.00" text-anchor="end" font-family="sans-serif" font-size="11">0.564</text>
+<line x1="78" y1="56" x2="78" y2="350" stroke="#374151"/>
+<line x1="78" y1="350" x2="732" y2="350" stroke="#374151"/>
+<line x1="78.00" y1="350" x2="78.00" y2="355" stroke="#374151"/>
+<text x="78.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">64</text>
+<line x1="296.00" y1="350" x2="296.00" y2="355" stroke="#374151"/>
+<text x="296.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">128</text>
+<line x1="514.00" y1="350" x2="514.00" y2="355" stroke="#374151"/>
+<text x="514.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">192</text>
+<line x1="732.00" y1="350" x2="732.00" y2="355" stroke="#374151"/>
+<text x="732.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">256</text>
+<text x="405.00" y="442" text-anchor="middle" font-family="sans-serif" font-size="13">Labelled molecules</text>
+<text transform="translate(20 203.0) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="13">RMSE (eV)</text>
+<polyline points="78.00,156.19 296.00,181.28 514.00,202.96 732.00,215.62" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="78.00" cy="156.19" r="4" fill="#2563eb"/>
+<circle cx="296.00" cy="181.28" r="4" fill="#2563eb"/>
+<circle cx="514.00" cy="202.96" r="4" fill="#2563eb"/>
+<circle cx="732.00" cy="215.62" r="4" fill="#2563eb"/>
+<line x1="78" y1="370" x2="100" y2="370" stroke="#2563eb" stroke-width="2.5"/>
+<text x="106" y="374" font-family="sans-serif" font-size="11">AL</text>
+<polyline points="78.00,156.19 296.00,87.50 514.00,228.84 732.00,232.07" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="78.00" cy="156.19" r="4" fill="#dc2626"/>
+<circle cx="296.00" cy="87.50" r="4" fill="#dc2626"/>
+<circle cx="514.00" cy="228.84" r="4" fill="#dc2626"/>
+<circle cx="732.00" cy="232.07" r="4" fill="#dc2626"/>
+<line x1="333" y1="370" x2="355" y2="370" stroke="#dc2626" stroke-width="2.5"/>
+<text x="361" y="374" font-family="sans-serif" font-size="11">random</text>
+</svg>

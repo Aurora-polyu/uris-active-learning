@@ -186,6 +186,19 @@ No information from the test set may enter this transformation.
 
 ## 6. GPR retraining procedure
 
+### Implementation amendment (2026-10-05)
+
+GPflow's Gaussian likelihood imposes an exclusive variance lower bound
+(`model.likelihood.variance_lower_bound`, 1e-6 in the frozen environment),
+and very small offsets above that bound can underflow in the positive
+transform's inverse. If the prescribed standard-deviation rescaling produces
+a variance below `max(variance_lower_bound + 1e-12,
+nextafter(variance_lower_bound, +inf))`, initialize at that inverse-safe
+floor. Record both the rescaled value and the applied initialization as a
+model warning in the run provenance. This changes only the constrained warm-
+start initialization; the optimizer and all other protocol settings remain
+unchanged.
+
 At each labelled-set size and for each strategy:
 
 1. Build the current labelled training subset.

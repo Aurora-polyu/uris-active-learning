@@ -172,6 +172,7 @@ def fit_target_gpr(
     if len(model.trainable_variables) != 4:
         raise GPRFitError(f"Expected exactly four trainable model variables, got {len(model.trainable_variables)}")
 
+    warm_start_warnings: list[str] = []
     if warm_start is not None:
         if previous_target_std_ev is None:
             raise GPRFitError("Warm start requires the previous target standard deviation")
@@ -180,10 +181,29 @@ def fit_target_gpr(
             raise GPRFitError(f"Warm-start parameters lack {sorted(required - set(warm_start))}")
         model.kernel.gap_decay_param.assign(float(warm_start["gap_decay"]))
         model.kernel.match_decay_param.assign(float(warm_start["match_decay"]))
-        model.likelihood.variance.assign(rescale_likelihood_variance(
+        requested_variance = rescale_likelihood_variance(
             float(warm_start["likelihood_variance_z2"]),
             float(previous_target_std_ev), target_std,
-        ))
+        )
+        variance_lower_bound = float(model.likelihood.variance_lower_bound)
+        inverse_safe_floor = max(
+            variance_lower_bound + 1e-12,
+            math.nextafter(variance_lower_bound, math.inf),
+        )
+        if requested_variance < inverse_safe_floor:
+            # Very small values can underflow in GPflow/TFP's positive-transform
+            # inverse even when they are mathematically above its lower bound.
+            # Preserve the requested value in diagnostics and use a stable floor.
+            assigned_variance = inverse_safe_floor
+            warm_start_warnings.append(
+                "Protocol amendment: rescaled likelihood variance "
+                f"{requested_variance:.17g} is below the GPflow Gaussian likelihood's "
+                f"inverse-safe floor ({inverse_safe_floor:.17g}; exclusive lower bound "
+                f"{variance_lower_bound:.17g}); initialized at the floor."
+            )
+        else:
+            assigned_variance = requested_variance
+        model.likelihood.variance.assign(assigned_variance)
         # The model was constructed with the mean of the current standardized labels.
         # Never transfer the previous round's learned constant mean.
 
@@ -203,7 +223,9 @@ def fit_target_gpr(
             options={"maxiter": 100}, compile=False,
         )
     optimization_runtime = time.monotonic() - started
-    target_warnings = [f"Python warning: {item.category.__name__}: {item.message}" for item in caught]
+    target_warnings = warm_start_warnings + [
+        f"Python warning: {item.category.__name__}: {item.message}" for item in caught
+    ]
 
     final_loss_tensor = model.training_loss()
     if final_loss_tensor.dtype != tf.float64:

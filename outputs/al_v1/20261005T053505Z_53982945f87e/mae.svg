@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18">HOMO/LUMO MAE vs labelled molecules</text>
+<line x1="78" y1="350.00" x2="732" y2="350.00" stroke="#e5e7eb"/>
+<text x="68" y="354.00" text-anchor="end" font-family="sans-serif" font-size="11">0</text>
+<line x1="78" y1="291.20" x2="732" y2="291.20" stroke="#e5e7eb"/>
+<text x="68" y="295.20" text-anchor="end" font-family="sans-serif" font-size="11">0.0828</text>
+<line x1="78" y1="232.40" x2="732" y2="232.40" stroke="#e5e7eb"/>
+<text x="68" y="236.40" text-anchor="end" font-family="sans-serif" font-size="11">0.166</text>
+<line x1="78" y1="173.60" x2="732" y2="173.60" stroke="#e5e7eb"/>
+<text x="68" y="177.60" text-anchor="end" font-family="sans-serif" font-size="11">0.248</text>
+<line x1="78" y1="114.80" x2="732" y2="114.80" stroke="#e5e7eb"/>
+<text x="68" y="118.80" text-anchor="end" font-family="sans-serif" font-size="11">0.331</text>
+<line x1="78" y1="56.00" x2="732" y2="56.00" stroke="#e5e7eb"/>
+<text x="68" y="60.00" text-anchor="end" font-family="sans-serif" font-size="11">0.414</text>
+<line x1="78" y1="56" x2="78" y2="350" stroke="#374151"/>
+<line x1="78" y1="350" x2="732" y2="350" stroke="#374151"/>
+<line x1="78.00" y1="350" x2="78.00" y2="355" stroke="#374151"/>
+<text x="78.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">64</text>
+<line x1="296.00" y1="350" x2="296.00" y2="355" stroke="#374151"/>
+<text x="296.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">128</text>
+<line x1="514.00" y1="350" x2="514.00" y2="355" stroke="#374151"/>
+<text x="514.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">192</text>
+<line x1="732.00" y1="350" x2="732.00" y2="355" stroke="#374151"/>
+<text x="732.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">256</text>
+<text x="405.00" y="442" text-anchor="middle" font-family="sans-serif" font-size="13">Labelled molecules</text>
+<text transform="translate(20 203.0) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="13">MAE (eV)</text>
+<polyline points="78.00,149.29 296.00,172.69 514.00,194.59 732.00,209.67" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="78.00" cy="149.29" r="4" fill="#2563eb"/>
+<circle cx="296.00" cy="172.69" r="4" fill="#2563eb"/>
+<circle cx="514.00" cy="194.59" r="4" fill="#2563eb"/>
+<circle cx="732.00" cy="209.67" r="4" fill="#2563eb"/>
+<line x1="78" y1="370" x2="100" y2="370" stroke="#2563eb" stroke-width="2.5"/>
+<text x="106" y="374" font-family="sans-serif" font-size="11">HOMO AL</text>
+<polyline points="78.00,149.29 296.00,87.50 514.00,226.33 732.00,230.52" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="78.00" cy="149.29" r="4" fill="#dc2626"/>
+<circle cx="296.00" cy="87.50" r="4" fill="#dc2626"/>
+<circle cx="514.00" cy="226.33" r="4" fill="#dc2626"/>
+<circle cx="732.00" cy="230.52" r="4" fill="#dc2626"/>
+<line x1="333" y1="370" x2="355" y2="370" stroke="#dc2626" stroke-width="2.5"/>
+<text x="361" y="374" font-family="sans-serif" font-size="11">HOMO random</text>
+<polyline points="78.00,171.86 296.00,179.58 514.00,204.28 732.00,223.45" fill="none" stroke="#059669" stroke-width="2.5"/>
+<circle cx="78.00" cy="171.86" r="4" fill="#059669"/>
+<circle cx="296.00" cy="179.58" r="4" fill="#059669"/>
+<circle cx="514.00" cy="204.28" r="4" fill="#059669"/>
+<circle cx="732.00" cy="223.45" r="4" fill="#059669"/>
+<line x1="78" y1="387" x2="100" y2="387" stroke="#059669" stroke-width="2.5"/>
+<text x="106" y="391" font-family="sans-serif" font-size="11">LUMO AL</text>
+<polyline points="78.00,171.86 296.00,214.20 514.00,238.76 732.00,239.36" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+<circle cx="78.00" cy="171.86" r="4" fill="#9333ea"/>
+<circle cx="296.00" cy="214.20" r="4" fill="#9333ea"/>
+<circle cx="514.00" cy="238.76" r="4" fill="#9333ea"/>
+<circle cx="732.00" cy="239.36" r="4" fill="#9333ea"/>
+<line x1="333" y1="387" x2="355" y2="387" stroke="#9333ea" stroke-width="2.5"/>
+<text x="361" y="391" font-family="sans-serif" font-size="11">LUMO random</text>
+</svg>
