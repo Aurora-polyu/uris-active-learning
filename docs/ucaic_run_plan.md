@@ -39,6 +39,10 @@ Taken from the UCAIC guides kept locally in `reference/` (git-ignored). Confirm 
 
 Risk: if the cluster's glibc is old, some pinned wheels (for example `scipy==1.17.1`) may not install. Any relaxed pin is a deviation from the lock and must be written down here.
 
+Recorded deviations (setup done 2026-11-14; cluster glibc is 2.17):
+- Packages: install `requirements-flowmo-ucaic.txt` instead of `requirements-flowmo.txt`. It relaxes six pins that have no glibc 2.17 wheel: dm-tree 0.1.10 → 0.1.9, h5py 3.16.0 → 3.14.0, optree 0.20.0 → 0.16.0, pillow 12.3.0 → 12.2.0, rdkit 2024.3.6 → 2024.3.2, scipy 1.17.1 → 1.16.3.
+- Module: `anaconda3-2022.05` instead of `anaconda3-2020.02`, with `conda create -n flowmo python=3.11.9 git`. The env's git is needed because the system git (1.8.3) is too old for `git -C`.
+
 ## 4. Port check — AL-v1 unchanged
 
 - One PBS job on `q2s01`, `nodes=1:ppn=26`, walltime 12 h, `OMP_NUM_THREADS=$PBS_NUM_PPN`, running `python scripts/run_al_v1.py` in development mode. The script is not modified.
