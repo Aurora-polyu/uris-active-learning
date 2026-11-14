@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N al_rep
+#PBS -q q2s01
+#PBS -l nodes=1:ppn=16
+#PBS -l walltime=12:00:00
+#PBS -j oe
+
+# One trajectory of the replicated AL experiment. Submit with, for example:
+#   qsub -N rep3_AL -v REP=3,STRATEGY=AL jobs/al_rep.pbs
+
+module load anaconda3-2022.05
+source activate flowmo
+cd $PBS_O_WORKDIR
+export OMP_NUM_THREADS=$PBS_NUM_PPN
+# OMP_NUM_THREADS does not limit TensorFlow's own thread pools.
+export TF_NUM_INTRAOP_THREADS=$PBS_NUM_PPN
+export TF_NUM_INTEROP_THREADS=1
+
+python scripts/run_al_rep.py --rep $REP --strategy $STRATEGY
