@@ -67,14 +67,48 @@ Keep the first stage lightweight and reproducible.
 
 Do not add targeted narrow-gap sampling, alternative representations, additional datasets, or more complex models until the basic SMILES-GPR active-learning experiment is complete and validated.
 
+## Current status
+
+| Stage | Status | Record |
+| --- | --- | --- |
+| Molecular database v1 (3,239 molecules) | Built and validated | `docs/database_validation.md` |
+| Fixed 80/20 split (2,591 pool / 648 test, seed `20260907`) | Frozen | `docs/experiment_protocol_v1.md` |
+| FlowMO SSK compatibility (Python 3.11, TensorFlow 2.16.1, GPflow 2.9.2) | Patched and smoke-tested | `docs/flowmo_windows_compatibility.md` |
+| FlowMO 256-molecule pilot | Passed | `docs/flowmo_pilot_256_protocol.md`, `outputs/flowmo_pilot_256/20260928T033231Z_694753cc8226/` |
+| AL-v1 (single repetition, CPU, budgets 64/128/192/256) | Passed as a pipeline validation | `docs/AL_v1_protocol.md`, `outputs/al_v1/20261005T053505Z_53982945f87e/` |
+| Replicated active-learning experiment on HPC | Not started | — |
+
+Pilot test-set results with 256 training molecules: HOMO RMSE 0.237 eV (95% coverage 0.938), LUMO RMSE 0.214 eV (95% coverage 0.931).
+
+AL-v1 test-set RMSE in eV, one repetition from a shared 64-molecule initial set:
+
+| Labels | AL HOMO | Random HOMO | AL LUMO | Random LUMO |
+| ---: | ---: | ---: | ---: | ---: |
+| 64 | 0.372 | 0.372 | 0.343 | 0.343 |
+| 128 | 0.324 | 0.503 | 0.313 | 0.262 |
+| 192 | 0.282 | 0.232 | 0.272 | 0.212 |
+| 256 | 0.258 | 0.226 | 0.223 | 0.210 |
+
+AL-v1 is a single-repetition proof of pipeline. It does not show an advantage for uncertainty-guided sampling, and it supports no conclusion in either direction; that needs repeated initializations.
+
+### Next step
+
+Move the experiment to the PolyU UCAIC HPC platform so that replicated runs are feasible; the AL-v1 run took about 3.7 hours on CPU for one repetition.
+
 ## Repository layout
 
-- `external/` — immutable upstream reference checkout
+- `external/` — immutable upstream reference checkout (git submodule)
 - `data/raw/` — copied, immutable raw CSV inputs
-- `data/processed/` — future derived data only
+- `data/processed/` — derived molecular database
+- `data/splits/` — frozen pool, test, and 256-molecule pilot identifier lists
+- `data/active_learning/v1/` — frozen AL-v1 manifests, seed ledger, and configurations
 - `scripts/` — database construction, validation, and FlowMO/AL-v1 runners
-- `docs/` — database validation report
-- `tests/` — database, pilot, and AL-v1 contract tests
+- `patches/` — FlowMO compatibility patch
+- `docs/` — validation report, compatibility audit, and experiment protocols
+- `tests/` — split, pilot, and AL-v1 contract tests
+- `outputs/` — committed run artifacts for the pilot and AL-v1
+- `reference/` — local-only HPC guides and account notes (git-ignored)
+- `AGENTS.md` — guidance for scripts, including the progress-indicator requirement
 
 ## AL-v1 reproducibility and execution
 

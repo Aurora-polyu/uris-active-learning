@@ -32,3 +32,6 @@ dist/
 # Operating-system files
 .DS_Store
 Thumbs.db
+
+# Local reference material (HPC guides, account notes)
+reference/
