@@ -1,0 +1,57 @@
+2026-11-14T09:08:49.597Z INFO RUN run_start run_id=20261114T090849Z_cc305f163ad5 mode=development reference_commit=cc305f163ad5dd2e7e7e90c4a591a41b278aae71 worktree_clean=True
+2026-11-14T09:08:49.630Z WARNING REPRODUCIBILITY Runtime environment differs from the committed AL-v1 environment metadata
+2026-11-14T09:08:49.630Z WARNING REPRODUCIBILITY Reference SHA-256 mismatch for data/processed/uris_molecules_v1.csv: expected 1c33cc7aba922e69a44eb1677a800c32fd740d6660d7eb4f50af67657e26bcbb, got af60b4d964adce4698866361fc481c19fa480029a95edb4e3ec0ad6b0c82ee9d
+2026-11-14T09:08:49.630Z WARNING REPRODUCIBILITY Reference SHA-256 mismatch for data/splits/pool_ids_v1.csv: expected f8789138cc84111ffefcb580235d8eb582edb550f5454f706cc02bd4b1a5ee54, got bd3f8f80c76d5e1ce213f616ed56e6415708fc9724be9f37d126d9cbbf26aec7
+2026-11-14T09:08:49.630Z WARNING REPRODUCIBILITY Reference SHA-256 mismatch for data/splits/test_ids_v1.csv: expected 8b545e243601acabd5f255fa01a1fc0c1d064291f1ab93057bc5a4fd8e0288f7, got e6e68cd5ea2738a85b1fa25d8a2f1528a7f497164baaf36df8f0ca1be71493eb
+2026-11-14T09:08:49.630Z WARNING REPRODUCIBILITY Reference SHA-256 mismatch for data/splits/pilot256_ids_v1.csv: expected 2d8f56daec6d564285d3525182c0e636820bb19cd503e0ffe4e173042c04f981, got 4f80a7745cd1559f92bb9d5bc215eb4a474cc7068d970083a9053674778bedaf
+2026-11-14T09:08:49.630Z WARNING REPRODUCIBILITY Reference SHA-256 mismatch for docs/AL_v1_protocol.md: expected 97ef35c9beeec80aaa3181c842e9398d7c810791c47ac79085882a301b18af9c, got da99292ae558f5135204b38b4207274dbdbfd8345471f1071ce4ef5f86fe7d6e
+2026-11-14T09:08:49.630Z WARNING REPRODUCIBILITY Reference SHA-256 mismatch for docs/flowmo_pilot_256_protocol.md: expected 87ad0cf5c65516b1f4f449f8f9b6b9215c035c52695aae928913dcc1bc1a9ff4, got 1ca3adebf830257292c8cfb2b89620fcca58b317c8e176790d6b411754bfb40a
+2026-11-14T09:09:53.538Z INFO RUN frozen and runtime configuration recorded
+2026-11-14T09:09:53.538Z INFO AL round_start labels=64 target=HOMO n_train=64
+2026-11-14T09:13:03.124Z INFO AL/HOMO round_fit_end labels=64 optimizer_success=True fit_seconds=134.564926 test_prediction_seconds=45.578171
+2026-11-14T09:13:03.124Z INFO AL round_start labels=64 target=LUMO n_train=64
+2026-11-14T09:16:42.798Z INFO AL/LUMO round_fit_end labels=64 optimizer_success=True fit_seconds=164.180929 test_prediction_seconds=46.332506
+2026-11-14T09:19:10.671Z INFO AL acquisition_end labels_before=64 labels_after=128 candidate_count=2527 selected_count=64 score_min=0.7542299737974717 score_max=1.0789200213083381 runtime_seconds=147.863966
+2026-11-14T09:19:10.672Z INFO AL round_end labels=64 total_seconds=557.133233 cumulative_seconds=557.133233
+2026-11-14T09:19:10.673Z INFO AL round_start labels=128 target=HOMO n_train=128
+2026-11-14T09:29:15.140Z WARNING AL/HOMO Protocol amendment: rescaled likelihood variance 5.7943991095618452e-07 is below the GPflow Gaussian likelihood's inverse-safe floor (1.000001e-06; exclusive lower bound 9.9999999999999995e-07); initialized at the floor.
+2026-11-14T09:30:50.571Z INFO AL/HOMO round_fit_end labels=128 optimizer_success=True fit_seconds=568.343003 test_prediction_seconds=95.425433
+2026-11-14T09:30:50.571Z INFO AL round_start labels=128 target=LUMO n_train=128
+2026-11-14T09:37:11.600Z WARNING AL/LUMO Protocol amendment: rescaled likelihood variance 4.9867483508115462e-07 is below the GPflow Gaussian likelihood's inverse-safe floor (1.000001e-06; exclusive lower bound 9.9999999999999995e-07); initialized at the floor.
+2026-11-14T09:38:48.629Z INFO AL/LUMO round_fit_end labels=128 optimizer_success=True fit_seconds=343.970246 test_prediction_seconds=97.023879
+2026-11-14T09:43:40.353Z INFO AL acquisition_end labels_before=128 labels_after=192 candidate_count=2463 selected_count=64 score_min=0.76064179503396145 score_max=0.89474475118912911 runtime_seconds=291.712035
+2026-11-14T09:43:40.353Z INFO AL round_end labels=128 total_seconds=1469.681243 cumulative_seconds=2026.814475
+2026-11-14T09:43:40.354Z INFO AL round_start labels=192 target=HOMO n_train=192
+2026-11-14T09:50:14.653Z INFO AL/HOMO round_fit_end labels=192 optimizer_success=True fit_seconds=170.420438 test_prediction_seconds=154.052738
+2026-11-14T09:50:14.654Z INFO AL round_start labels=192 target=LUMO n_train=192
+2026-11-14T09:59:40.919Z INFO AL/LUMO round_fit_end labels=192 optimizer_success=True fit_seconds=341.666816 test_prediction_seconds=153.574077
+2026-11-14T10:06:59.728Z INFO AL acquisition_end labels_before=192 labels_after=256 candidate_count=2399 selected_count=64 score_min=0.64036566342791956 score_max=0.74552924943661436 runtime_seconds=438.797425
+2026-11-14T10:06:59.729Z INFO AL round_end labels=192 total_seconds=1399.374867 cumulative_seconds=3426.189342
+2026-11-14T10:06:59.730Z INFO AL round_start labels=256 target=HOMO n_train=256
+2026-11-14T10:17:52.544Z INFO AL/HOMO round_fit_end labels=256 optimizer_success=True fit_seconds=300.657039 test_prediction_seconds=224.868963
+2026-11-14T10:17:52.545Z INFO AL round_start labels=256 target=LUMO n_train=256
+2026-11-14T11:09:54.443Z INFO AL/LUMO round_fit_end labels=256 optimizer_success=True fit_seconds=2770.689645 test_prediction_seconds=225.525422
+2026-11-14T11:09:54.444Z INFO AL round_end labels=256 total_seconds=3774.714820 cumulative_seconds=7200.904162
+2026-11-14T11:09:54.446Z INFO random round_start labels=64 target=HOMO n_train=64
+2026-11-14T11:12:44.978Z INFO random/HOMO round_fit_end labels=64 optimizer_success=True fit_seconds=120.918571 test_prediction_seconds=41.400773
+2026-11-14T11:12:44.979Z INFO random round_start labels=64 target=LUMO n_train=64
+2026-11-14T11:16:01.338Z INFO random/LUMO round_fit_end labels=64 optimizer_success=True fit_seconds=147.536282 test_prediction_seconds=40.624446
+2026-11-14T11:16:01.339Z INFO random round_end labels=64 total_seconds=366.892712 cumulative_seconds=366.892712
+2026-11-14T11:16:01.340Z INFO random round_start labels=128 target=HOMO n_train=128
+2026-11-14T11:23:07.298Z WARNING random/HOMO Protocol amendment: rescaled likelihood variance 9.6301699826901043e-07 is below the GPflow Gaussian likelihood's inverse-safe floor (1.000001e-06; exclusive lower bound 9.9999999999999995e-07); initialized at the floor.
+2026-11-14T11:24:38.744Z INFO random/HOMO round_fit_end labels=128 optimizer_success=True fit_seconds=393.694084 test_prediction_seconds=91.440280
+2026-11-14T11:24:38.745Z INFO random round_start labels=128 target=LUMO n_train=128
+2026-11-14T11:30:15.943Z WARNING random/LUMO Protocol amendment: rescaled likelihood variance 9.2013952453317166e-07 is below the GPflow Gaussian likelihood's inverse-safe floor (1.000001e-06; exclusive lower bound 9.9999999999999995e-07); initialized at the floor.
+2026-11-14T11:31:46.140Z INFO random/LUMO round_fit_end labels=128 optimizer_success=True fit_seconds=305.300970 test_prediction_seconds=90.190679
+2026-11-14T11:31:46.141Z INFO random round_end labels=128 total_seconds=944.801620 cumulative_seconds=1311.694333
+2026-11-14T11:31:46.142Z INFO random round_start labels=192 target=HOMO n_train=192
+2026-11-14T11:40:45.224Z INFO random/HOMO round_fit_end labels=192 optimizer_success=True fit_seconds=315.339140 test_prediction_seconds=153.225838
+2026-11-14T11:40:45.224Z INFO random round_start labels=192 target=LUMO n_train=192
+2026-11-14T12:05:27.868Z INFO random/LUMO round_fit_end labels=192 optimizer_success=True fit_seconds=1257.445157 test_prediction_seconds=153.519937
+2026-11-14T12:05:27.869Z INFO random round_end labels=192 total_seconds=2021.727535 cumulative_seconds=3333.421868
+2026-11-14T12:05:27.870Z INFO random round_start labels=256 target=HOMO n_train=256
+2026-11-14T12:18:07.691Z INFO random/HOMO round_fit_end labels=256 optimizer_success=True fit_seconds=405.458900 test_prediction_seconds=227.107718
+2026-11-14T12:18:07.691Z INFO random round_start labels=256 target=LUMO n_train=256
+2026-11-14T12:35:48.396Z INFO random/LUMO round_fit_end labels=256 optimizer_success=True fit_seconds=707.001452 test_prediction_seconds=226.692822
+2026-11-14T12:35:48.396Z INFO random round_end labels=256 total_seconds=1820.526647 cumulative_seconds=5153.948515
+2026-11-14T12:35:49.016Z INFO RUN run_end status=pass output=outputs/al_v1/20261114T090849Z_cc305f163ad5

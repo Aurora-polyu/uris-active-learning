@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18">HOMO/LUMO 95% predictive coverage</text>
+<line x1="78" y1="350.00" x2="732" y2="350.00" stroke="#e5e7eb"/>
+<text x="68" y="354.00" text-anchor="end" font-family="sans-serif" font-size="11">0</text>
+<line x1="78" y1="291.20" x2="732" y2="291.20" stroke="#e5e7eb"/>
+<text x="68" y="295.20" text-anchor="end" font-family="sans-serif" font-size="11">0.2</text>
+<line x1="78" y1="232.40" x2="732" y2="232.40" stroke="#e5e7eb"/>
+<text x="68" y="236.40" text-anchor="end" font-family="sans-serif" font-size="11">0.4</text>
+<line x1="78" y1="173.60" x2="732" y2="173.60" stroke="#e5e7eb"/>
+<text x="68" y="177.60" text-anchor="end" font-family="sans-serif" font-size="11">0.6</text>
+<line x1="78" y1="114.80" x2="732" y2="114.80" stroke="#e5e7eb"/>
+<text x="68" y="118.80" text-anchor="end" font-family="sans-serif" font-size="11">0.8</text>
+<line x1="78" y1="56.00" x2="732" y2="56.00" stroke="#e5e7eb"/>
+<text x="68" y="60.00" text-anchor="end" font-family="sans-serif" font-size="11">1</text>
+<line x1="78" y1="56" x2="78" y2="350" stroke="#374151"/>
+<line x1="78" y1="350" x2="732" y2="350" stroke="#374151"/>
+<line x1="78.00" y1="350" x2="78.00" y2="355" stroke="#374151"/>
+<text x="78.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">64</text>
+<line x1="296.00" y1="350" x2="296.00" y2="355" stroke="#374151"/>
+<text x="296.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">128</text>
+<line x1="514.00" y1="350" x2="514.00" y2="355" stroke="#374151"/>
+<text x="514.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">192</text>
+<line x1="732.00" y1="350" x2="732.00" y2="355" stroke="#374151"/>
+<text x="732.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">256</text>
+<text x="405.00" y="442" text-anchor="middle" font-family="sans-serif" font-size="13">Labelled molecules</text>
+<text transform="translate(20 203.0) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="13">Coverage</text>
+<polyline points="78.00,83.68 296.00,62.81 514.00,60.99 732.00,68.25" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="78.00" cy="83.68" r="4" fill="#2563eb"/>
+<circle cx="296.00" cy="62.81" r="4" fill="#2563eb"/>
+<circle cx="514.00" cy="60.99" r="4" fill="#2563eb"/>
+<circle cx="732.00" cy="68.25" r="4" fill="#2563eb"/>
+<line x1="78" y1="370" x2="100" y2="370" stroke="#2563eb" stroke-width="2.5"/>
+<text x="106" y="374" font-family="sans-serif" font-size="11">HOMO AL</text>
+<polyline points="78.00,83.68 296.00,140.39 514.00,61.44 732.00,65.98" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="78.00" cy="83.68" r="4" fill="#dc2626"/>
+<circle cx="296.00" cy="140.39" r="4" fill="#dc2626"/>
+<circle cx="514.00" cy="61.44" r="4" fill="#dc2626"/>
+<circle cx="732.00" cy="65.98" r="4" fill="#dc2626"/>
+<line x1="333" y1="370" x2="355" y2="370" stroke="#dc2626" stroke-width="2.5"/>
+<text x="361" y="374" font-family="sans-serif" font-size="11">HOMO random</text>
+<polyline points="78.00,75.96 296.00,83.22 514.00,90.48 732.00,74.60" fill="none" stroke="#059669" stroke-width="2.5"/>
+<circle cx="78.00" cy="75.96" r="4" fill="#059669"/>
+<circle cx="296.00" cy="83.22" r="4" fill="#059669"/>
+<circle cx="514.00" cy="90.48" r="4" fill="#059669"/>
+<circle cx="732.00" cy="74.60" r="4" fill="#059669"/>
+<line x1="78" y1="387" x2="100" y2="387" stroke="#059669" stroke-width="2.5"/>
+<text x="106" y="391" font-family="sans-serif" font-size="11">LUMO AL</text>
+<polyline points="78.00,75.96 296.00,85.49 514.00,76.42 732.00,81.41" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+<circle cx="78.00" cy="75.96" r="4" fill="#9333ea"/>
+<circle cx="296.00" cy="85.49" r="4" fill="#9333ea"/>
+<circle cx="514.00" cy="76.42" r="4" fill="#9333ea"/>
+<circle cx="732.00" cy="81.41" r="4" fill="#9333ea"/>
+<line x1="333" y1="387" x2="355" y2="387" stroke="#9333ea" stroke-width="2.5"/>
+<text x="361" y="391" font-family="sans-serif" font-size="11">LUMO random</text>
+</svg>
