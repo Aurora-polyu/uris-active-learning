@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N al_v1_port
+#PBS -q q2s01
+#PBS -l nodes=1:ppn=26
+#PBS -l walltime=12:00:00
+#PBS -j oe
+
+module load anaconda3-2022.05
+source activate flowmo
+cd $PBS_O_WORKDIR
+export OMP_NUM_THREADS=$PBS_NUM_PPN
+
+python scripts/run_al_v1.py
