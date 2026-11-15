@@ -13,11 +13,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 import os
 import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -55,10 +57,31 @@ def make_manifests(pool_ids: list[str], initial_seed: int, random_seed: int) -> 
     return initial_ids, random_ids
 
 
+def assign_match_decay_from_previous_fit(parameter, value, previous_raw, context, log):
+    import tensorflow as tf
+
+    try:
+        parameter.assign(value)
+    except tf.errors.InvalidArgumentError:
+        inverse = float(parameter.transform.inverse(tf.constant(value, parameter.dtype)).numpy())
+        if not math.isinf(inverse):
+            raise
+        log(f"match_decay assignment rejected {context} constrained={value!r} previous_raw={previous_raw!r}")
+        if not math.isfinite(previous_raw):
+            raise
+        reproduced = parameter.transform.forward(tf.constant(previous_raw, parameter.dtype))
+        if float(reproduced.numpy()) != value:
+            raise
+        parameter.unconstrained_variable.assign(previous_raw)
+        log(f"match_decay recovered {context} constrained={value!r} previous_raw={previous_raw!r}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--rep", type=int, required=True, choices=range(1, 11))
     parser.add_argument("--strategy", required=True, choices=("AL", "random"))
+    parser.add_argument("--recover-match-decay", action="store_true",
+                        help="Reuse the previous optimizer value if the match_decay inverse is infinite.")
     args = parser.parse_args()
     rep, strategy = args.rep, args.strategy
 
@@ -78,6 +101,7 @@ def main() -> None:
     settings = {
         "rep": rep,
         "strategy": strategy,
+        "recover_match_decay": args.recover_match_decay,
         "initial_set_seed": initial_seed,
         "random_order_seed": random_seed,
         "budgets": list(BUDGETS),
@@ -133,6 +157,7 @@ def main() -> None:
     train_ids = list(initial_ids)
     warm_starts: dict[str, dict[str, float] | None] = {target: None for target in TARGETS}
     previous_stds: dict[str, float | None] = {target: None for target in TARGETS}
+    previous_match_raw: dict[str, float] = {}
     cumulative = 0.0
 
     for budget in BUDGETS:
@@ -148,10 +173,22 @@ def main() -> None:
             progress(f"labels={budget}: fit {target}")
             y_train = np.asarray([float(row[target]) for row in train_rows], dtype=np.float64)
             fit_started = time.monotonic()
+            assign_match_decay = None
+            if args.recover_match_decay and target in previous_match_raw:
+                assign_match_decay = partial(
+                    assign_match_decay_from_previous_fit, previous_raw=previous_match_raw[target],
+                    context=f"target={target} labels={budget}", log=log,
+                )
             fit = gpr.fit_target_gpr(
                 train_smiles, y_train,
                 warm_start=warm_starts[target], previous_target_std_ev=previous_stds[target],
+                assign_match_decay=assign_match_decay,
             )
+            if args.recover_match_decay:
+                raw = float(fit.model.kernel.match_decay_param.unconstrained_variable.numpy())
+                previous_match_raw[target] = raw
+                log(f"match_decay fit target={target} labels={budget} "
+                    f"constrained={fit.learned_parameters['match_decay']!r} optimizer_value={raw!r}")
             target_fit_seconds = time.monotonic() - fit_started
             fit_seconds += target_fit_seconds
             evaluated[target], prediction_rows = v1._evaluate_test(target, fit, test_rows)

@@ -16,4 +16,8 @@ export OMP_NUM_THREADS=$PBS_NUM_PPN
 export TF_NUM_INTRAOP_THREADS=$PBS_NUM_PPN
 export TF_NUM_INTEROP_THREADS=1
 
-python scripts/run_al_rep.py --rep $REP --strategy $STRATEGY
+options=()
+if [[ ${RECOVER_MATCH_DECAY:-0} == 1 ]]; then
+    options+=(--recover-match-decay)
+fi
+python scripts/run_al_rep.py --rep "$REP" --strategy "$STRATEGY" "${options[@]}"

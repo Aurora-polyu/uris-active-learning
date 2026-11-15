@@ -124,6 +124,7 @@ def fit_target_gpr(
     warm_start: dict[str, float] | None = None,
     previous_target_std_ev: float | None = None,
     on_optimization_start: Callable[[float], None] | None = None,
+    assign_match_decay: Callable[[Any, float], None] | None = None,
 ) -> GPRFit:
     """Standardize labels, build the frozen SSK-GPR, and optimize once.
 
@@ -180,7 +181,11 @@ def fit_target_gpr(
         if not required.issubset(warm_start):
             raise GPRFitError(f"Warm-start parameters lack {sorted(required - set(warm_start))}")
         model.kernel.gap_decay_param.assign(float(warm_start["gap_decay"]))
-        model.kernel.match_decay_param.assign(float(warm_start["match_decay"]))
+        match_decay = float(warm_start["match_decay"])
+        if assign_match_decay is None:
+            model.kernel.match_decay_param.assign(match_decay)
+        else:
+            assign_match_decay(model.kernel.match_decay_param, match_decay)
         requested_variance = rescale_likelihood_variance(
             float(warm_start["likelihood_variance_z2"]),
             float(previous_target_std_ev), target_std,
