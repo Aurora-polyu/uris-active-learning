@@ -1,8 +1,10 @@
 # UCAIC run plan — replicated active-learning experiment
 
-**Run status, 2026-11-15 at 08:39 HKT.** UCAIC setup and the AL-v1 port check are complete. Repetition 1 finished on 16 cores with a shared set of 64 initial molecules. At 256 labels, HOMO RMSE was 0.2233 eV for AL and 0.2378 eV for random. LUMO RMSE was 0.2326 and 0.2279 eV, respectively. [AL results](../outputs/al_rep/20261114T150247Z_rep1_AL/metrics.csv) · [Random results](../outputs/al_rep/20261114T132554Z_rep1_random/metrics.csv)
+**Completed on 2026-11-15.** Across 10 paired repetitions on the fixed 648-molecule test set, AL had lower mean RMSE for both targets at 128, 192, and 256 labels. At 256 labels, mean HOMO RMSE was 0.228 eV for AL and 0.245 eV for random (7.1% lower with AL). Mean LUMO RMSE was 0.230 and 0.244 eV, respectively (5.9% lower with AL).
 
-PBS jobs 262341–262349 correspond to repetitions 2–10 in order. Repetitions 2–7 had started AL and 8–10 were queued at the time above. Summary job 262350 waits for all nine jobs to finish successfully.
+[Summary](../outputs/al_rep_summary/20261115T111846Z/summary.csv) · [Per-repetition results](../outputs/al_rep_summary/20261115T111846Z/per_rep.csv) · [HOMO learning curve](../outputs/al_rep_summary/20261115T111846Z/homo_rmse.svg) · [LUMO learning curve](../outputs/al_rep_summary/20261115T111846Z/lumo_rmse.svg)
+
+Repetition 9 has two random-run folders. Job 262348 completed AL and saved random results at 64 and 128 labels before the HOMO warm start failed at 192. PBS then canceled dependent summary job 262350. The archive preserves the [partial run](../outputs/al_rep/20261115T071741Z_rep9_random/) and the [completed retry](../outputs/al_rep/20261115T081743Z_rep9_random/) from job 262354. The retry reused the finite optimizer value when match decay rounded to 1.0 at the 192- and 256-label HOMO warm starts. The final summary uses the completed retry and skips the partial run.
 
 ## 1. Decisions
 

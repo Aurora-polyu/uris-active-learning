@@ -1,0 +1,20 @@
+2026-11-15T03:38:55+00:00 run_start rep=9 strategy=AL initial_seed=2026111409 random_seed=2026111459
+2026-11-15T03:42:14+00:00 fit_end labels=64 target=HOMO optimizer_success=True fit_seconds=151.3 rmse_ev=0.4445
+2026-11-15T03:45:45+00:00 fit_end labels=64 target=LUMO optimizer_success=True fit_seconds=165.2 rmse_ev=0.3555
+2026-11-15T03:48:21+00:00 acquisition_end labels_before=64 candidates=2527 score_min=0.733262 score_max=0.987096
+2026-11-15T03:48:21+00:00 round_end labels=64 round_seconds=566.3 cumulative_seconds=566.3
+2026-11-15T04:00:53+00:00 WARNING HOMO labels=128: Protocol amendment: rescaled likelihood variance 4.0331597201512154e-07 is below the GPflow Gaussian likelihood's inverse-safe floor (1.000001e-06; exclusive lower bound 9.9999999999999995e-07); initialized at the floor.
+2026-11-15T04:00:53+00:00 fit_end labels=128 target=HOMO optimizer_success=True fit_seconds=650.1 rmse_ev=0.2872
+2026-11-15T04:08:25+00:00 WARNING LUMO labels=128: Protocol amendment: rescaled likelihood variance 4.1426541196463986e-07 is below the GPflow Gaussian likelihood's inverse-safe floor (1.000001e-06; exclusive lower bound 9.9999999999999995e-07); initialized at the floor.
+2026-11-15T04:08:25+00:00 fit_end labels=128 target=LUMO optimizer_success=True fit_seconds=351.3 rmse_ev=0.2770
+2026-11-15T04:13:34+00:00 acquisition_end labels_before=128 candidates=2463 score_min=0.736316 score_max=0.972777
+2026-11-15T04:13:34+00:00 round_end labels=128 round_seconds=1513.5 cumulative_seconds=2079.8
+2026-11-15T04:24:27+00:00 WARNING HOMO labels=192: Protocol amendment: rescaled likelihood variance 8.8469119129551296e-07 is below the GPflow Gaussian likelihood's inverse-safe floor (1.000001e-06; exclusive lower bound 9.9999999999999995e-07); initialized at the floor.
+2026-11-15T04:24:27+00:00 fit_end labels=192 target=HOMO optimizer_success=True fit_seconds=490.4 rmse_ev=0.2711
+2026-11-15T04:35:22+00:00 fit_end labels=192 target=LUMO optimizer_success=True fit_seconds=491.9 rmse_ev=0.2418
+2026-11-15T04:43:11+00:00 acquisition_end labels_before=192 candidates=2399 score_min=0.582474 score_max=0.689488
+2026-11-15T04:43:11+00:00 round_end labels=192 round_seconds=1777.0 cumulative_seconds=3856.8
+2026-11-15T05:50:49+00:00 fit_end labels=256 target=HOMO optimizer_success=True fit_seconds=3805.8 rmse_ev=0.2168
+2026-11-15T07:17:23+00:00 fit_end labels=256 target=LUMO optimizer_success=True fit_seconds=4952.8 rmse_ev=0.2219
+2026-11-15T07:17:23+00:00 round_end labels=256 round_seconds=9251.7 cumulative_seconds=13108.4
+2026-11-15T07:17:23+00:00 run_end output=outputs/al_rep/20261115T033854Z_rep9_AL

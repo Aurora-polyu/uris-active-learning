@@ -1,0 +1,15 @@
+2026-11-15T03:05:15+00:00 run_start rep=3 strategy=random initial_seed=2026111403 random_seed=2026111453
+2026-11-15T03:08:39+00:00 fit_end labels=64 target=HOMO optimizer_success=True fit_seconds=156.3 rmse_ev=0.4827
+2026-11-15T03:12:03+00:00 fit_end labels=64 target=LUMO optimizer_success=True fit_seconds=157.9 rmse_ev=0.4176
+2026-11-15T03:12:03+00:00 round_end labels=64 round_seconds=407.3 cumulative_seconds=407.3
+2026-11-15T03:18:20+00:00 fit_end labels=128 target=HOMO optimizer_success=True fit_seconds=270.5 rmse_ev=0.3318
+2026-11-15T03:22:25+00:00 WARNING LUMO labels=128: Protocol amendment: rescaled likelihood variance 7.8831630878576187e-07 is below the GPflow Gaussian likelihood's inverse-safe floor (1.000001e-06; exclusive lower bound 9.9999999999999995e-07); initialized at the floor.
+2026-11-15T03:22:25+00:00 fit_end labels=128 target=LUMO optimizer_success=True fit_seconds=140.5 rmse_ev=0.3216
+2026-11-15T03:22:25+00:00 round_end labels=128 round_seconds=622.6 cumulative_seconds=1029.9
+2026-11-15T03:46:58+00:00 fit_end labels=192 target=HOMO optimizer_success=True fit_seconds=1300.3 rmse_ev=0.2808
+2026-11-15T03:56:12+00:00 fit_end labels=192 target=LUMO optimizer_success=True fit_seconds=380.2 rmse_ev=0.2873
+2026-11-15T03:56:12+00:00 round_end labels=192 round_seconds=2026.7 cumulative_seconds=3056.6
+2026-11-15T04:13:36+00:00 fit_end labels=256 target=HOMO optimizer_success=True fit_seconds=787.1 rmse_ev=0.2421
+2026-11-15T04:50:48+00:00 fit_end labels=256 target=LUMO optimizer_success=True fit_seconds=1965.4 rmse_ev=0.2567
+2026-11-15T04:50:48+00:00 round_end labels=256 round_seconds=3275.9 cumulative_seconds=6332.5
+2026-11-15T04:50:48+00:00 run_end output=outputs/al_rep/20261115T030515Z_rep3_random

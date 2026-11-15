@@ -1,0 +1,20 @@
+{
+  "rep": 9,
+  "strategy": "random",
+  "recover_match_decay": true,
+  "initial_set_seed": 2026111409,
+  "random_order_seed": 2026111459,
+  "budgets": [
+    64,
+    128,
+    192,
+    256
+  ],
+  "batch_size": 64,
+  "omp_num_threads": "16",
+  "tf_num_intraop_threads": "16",
+  "tf_num_interop_threads": "1",
+  "pbs_job_id": "262354.ubda-mgt01",
+  "git_commit": "968b9f2b7a1c07c661d4372862f28dcb9adfec34",
+  "started_at_utc": "20261115T081743Z"
+}

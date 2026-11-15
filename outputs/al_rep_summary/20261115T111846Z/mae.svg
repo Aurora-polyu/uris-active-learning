@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18">HOMO/LUMO MAE vs labelled molecules</text>
+<line x1="78" y1="350.00" x2="732" y2="350.00" stroke="#e5e7eb"/>
+<text x="68" y="354.00" text-anchor="end" font-family="sans-serif" font-size="11">0</text>
+<line x1="78" y1="291.20" x2="732" y2="291.20" stroke="#e5e7eb"/>
+<text x="68" y="295.20" text-anchor="end" font-family="sans-serif" font-size="11">0.0762</text>
+<line x1="78" y1="232.40" x2="732" y2="232.40" stroke="#e5e7eb"/>
+<text x="68" y="236.40" text-anchor="end" font-family="sans-serif" font-size="11">0.152</text>
+<line x1="78" y1="173.60" x2="732" y2="173.60" stroke="#e5e7eb"/>
+<text x="68" y="177.60" text-anchor="end" font-family="sans-serif" font-size="11">0.229</text>
+<line x1="78" y1="114.80" x2="732" y2="114.80" stroke="#e5e7eb"/>
+<text x="68" y="118.80" text-anchor="end" font-family="sans-serif" font-size="11">0.305</text>
+<line x1="78" y1="56.00" x2="732" y2="56.00" stroke="#e5e7eb"/>
+<text x="68" y="60.00" text-anchor="end" font-family="sans-serif" font-size="11">0.381</text>
+<line x1="78" y1="56" x2="78" y2="350" stroke="#374151"/>
+<line x1="78" y1="350" x2="732" y2="350" stroke="#374151"/>
+<text x="78.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">64</text>
+<text x="296.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">128</text>
+<text x="514.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">192</text>
+<text x="732.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">256</text>
+<text x="405.00" y="442" text-anchor="middle" font-family="sans-serif" font-size="13">Labelled molecules</text>
+<text transform="translate(20 203.0) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="13">MAE (eV)</text>
+<polygon points="78.00,87.50 296.00,164.22 514.00,186.86 732.00,205.54 732.00,217.68 514.00,206.04 296.00,190.50 78.00,144.12" fill="#2563eb" fill-opacity="0.15"/>
+<polyline points="78.00,115.81 296.00,177.36 514.00,196.45 732.00,211.61" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="78.00" cy="115.81" r="4" fill="#2563eb"/>
+<circle cx="296.00" cy="177.36" r="4" fill="#2563eb"/>
+<circle cx="514.00" cy="196.45" r="4" fill="#2563eb"/>
+<circle cx="732.00" cy="211.61" r="4" fill="#2563eb"/>
+<line x1="78" y1="390" x2="100" y2="390" stroke="#2563eb" stroke-width="2.5"/>
+<text x="106" y="394" font-family="sans-serif" font-size="11">HOMO AL (mean ± 1 SD)</text>
+<polygon points="78.00,87.50 296.00,162.42 514.00,183.47 732.00,194.67 732.00,225.65 514.00,215.77 296.00,188.37 78.00,144.12" fill="#dc2626" fill-opacity="0.15"/>
+<polyline points="78.00,115.81 296.00,175.39 514.00,199.62 732.00,210.16" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="78.00" cy="115.81" r="4" fill="#dc2626"/>
+<circle cx="296.00" cy="175.39" r="4" fill="#dc2626"/>
+<circle cx="514.00" cy="199.62" r="4" fill="#dc2626"/>
+<circle cx="732.00" cy="210.16" r="4" fill="#dc2626"/>
+<line x1="333" y1="390" x2="355" y2="390" stroke="#dc2626" stroke-width="2.5"/>
+<text x="361" y="394" font-family="sans-serif" font-size="11">HOMO random (mean ± 1 SD)</text>
+<polygon points="78.00,98.51 296.00,164.92 514.00,184.59 732.00,201.58 732.00,223.65 514.00,210.03 296.00,201.65 78.00,155.04" fill="#059669" fill-opacity="0.15"/>
+<polyline points="78.00,126.77 296.00,183.28 514.00,197.31 732.00,212.62" fill="none" stroke="#059669" stroke-width="2.5"/>
+<circle cx="78.00" cy="126.77" r="4" fill="#059669"/>
+<circle cx="296.00" cy="183.28" r="4" fill="#059669"/>
+<circle cx="514.00" cy="197.31" r="4" fill="#059669"/>
+<circle cx="732.00" cy="212.62" r="4" fill="#059669"/>
+<line x1="78" y1="407" x2="100" y2="407" stroke="#059669" stroke-width="2.5"/>
+<text x="106" y="411" font-family="sans-serif" font-size="11">LUMO AL (mean ± 1 SD)</text>
+<polygon points="78.00,98.51 296.00,176.21 514.00,195.14 732.00,211.85 732.00,230.20 514.00,220.23 296.00,196.43 78.00,155.04" fill="#9333ea" fill-opacity="0.15"/>
+<polyline points="78.00,126.77 296.00,186.32 514.00,207.69 732.00,221.03" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+<circle cx="78.00" cy="126.77" r="4" fill="#9333ea"/>
+<circle cx="296.00" cy="186.32" r="4" fill="#9333ea"/>
+<circle cx="514.00" cy="207.69" r="4" fill="#9333ea"/>
+<circle cx="732.00" cy="221.03" r="4" fill="#9333ea"/>
+<line x1="333" y1="407" x2="355" y2="407" stroke="#9333ea" stroke-width="2.5"/>
+<text x="361" y="411" font-family="sans-serif" font-size="11">LUMO random (mean ± 1 SD)</text>
+</svg>

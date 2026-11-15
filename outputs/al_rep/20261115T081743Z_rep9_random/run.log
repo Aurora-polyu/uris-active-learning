@@ -1,0 +1,26 @@
+2026-11-15T08:17:44+00:00 run_start rep=9 strategy=random initial_seed=2026111409 random_seed=2026111459
+2026-11-15T08:19:57+00:00 match_decay fit target=HOMO labels=64 constrained=0.9926136402495159 optimizer_value=4.900706482675768
+2026-11-15T08:20:44+00:00 fit_end labels=64 target=HOMO optimizer_success=True fit_seconds=132.9 rmse_ev=0.4445
+2026-11-15T08:23:26+00:00 match_decay fit target=LUMO labels=64 constrained=0.39660422487977415 optimizer_value=-0.4196344561342177
+2026-11-15T08:24:13+00:00 fit_end labels=64 target=LUMO optimizer_success=True fit_seconds=162.2 rmse_ev=0.3555
+2026-11-15T08:24:13+00:00 round_end labels=64 round_seconds=389.4 cumulative_seconds=389.4
+2026-11-15T08:37:44+00:00 match_decay fit target=HOMO labels=128 constrained=1.0 optimizer_value=1370.2287064727323
+2026-11-15T08:39:30+00:00 fit_end labels=128 target=HOMO optimizer_success=True fit_seconds=810.8 rmse_ev=0.3179
+2026-11-15T08:51:38+00:00 match_decay fit target=LUMO labels=128 constrained=0.35226085212579034 optimizer_value=-0.6091161074042581
+2026-11-15T08:53:24+00:00 fit_end labels=128 target=LUMO optimizer_success=True fit_seconds=728.0 rmse_ev=0.3172
+2026-11-15T08:53:24+00:00 round_end labels=128 round_seconds=1751.2 cumulative_seconds=2140.6
+2026-11-15T08:53:52+00:00 match_decay assignment rejected target=HOMO labels=192 constrained=1.0 previous_raw=1370.2287064727323
+2026-11-15T08:53:52+00:00 match_decay recovered target=HOMO labels=192 constrained=1.0 previous_raw=1370.2287064727323
+2026-11-15T09:03:33+00:00 match_decay fit target=HOMO labels=192 constrained=1.0 optimizer_value=1370.2287064727323
+2026-11-15T09:06:29+00:00 fit_end labels=192 target=HOMO optimizer_success=True fit_seconds=608.8 rmse_ev=0.2810
+2026-11-15T09:16:14+00:00 match_decay fit target=LUMO labels=192 constrained=0.3650947999622649 optimizer_value=-0.5533186506849159
+2026-11-15T09:19:13+00:00 fit_end labels=192 target=LUMO optimizer_success=True fit_seconds=584.5 rmse_ev=0.2633
+2026-11-15T09:19:13+00:00 round_end labels=192 round_seconds=1548.5 cumulative_seconds=3689.1
+2026-11-15T09:20:00+00:00 match_decay assignment rejected target=HOMO labels=256 constrained=1.0 previous_raw=1370.2287064727323
+2026-11-15T09:20:00+00:00 match_decay recovered target=HOMO labels=256 constrained=1.0 previous_raw=1370.2287064727323
+2026-11-15T09:40:30+00:00 match_decay fit target=HOMO labels=256 constrained=1.0 optimizer_value=1370.2287064727323
+2026-11-15T09:44:51+00:00 fit_end labels=256 target=HOMO optimizer_success=True fit_seconds=1276.8 rmse_ev=0.2870
+2026-11-15T10:03:05+00:00 match_decay fit target=LUMO labels=256 constrained=0.3297173435185233 optimizer_value=-0.7094637461334701
+2026-11-15T10:07:24+00:00 fit_end labels=256 target=LUMO optimizer_success=True fit_seconds=1094.2 rmse_ev=0.2374
+2026-11-15T10:07:24+00:00 round_end labels=256 round_seconds=2891.5 cumulative_seconds=6580.6
+2026-11-15T10:07:24+00:00 run_end output=outputs/al_rep/20261115T081743Z_rep9_random

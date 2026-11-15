@@ -1,0 +1,14 @@
+2026-11-15T02:15:19+00:00 run_start rep=6 strategy=random initial_seed=2026111406 random_seed=2026111456
+2026-11-15T02:21:04+00:00 fit_end labels=64 target=HOMO optimizer_success=True fit_seconds=297.8 rmse_ev=0.3358
+2026-11-15T02:24:10+00:00 fit_end labels=64 target=LUMO optimizer_success=True fit_seconds=139.3 rmse_ev=0.4484
+2026-11-15T02:24:10+00:00 round_end labels=64 round_seconds=531.7 cumulative_seconds=531.7
+2026-11-15T02:29:15+00:00 fit_end labels=128 target=HOMO optimizer_success=True fit_seconds=198.3 rmse_ev=0.2629
+2026-11-15T02:38:21+00:00 fit_end labels=128 target=LUMO optimizer_success=True fit_seconds=440.1 rmse_ev=0.3138
+2026-11-15T02:38:21+00:00 round_end labels=128 round_seconds=850.8 cumulative_seconds=1382.5
+2026-11-15T02:48:21+00:00 fit_end labels=192 target=HOMO optimizer_success=True fit_seconds=425.3 rmse_ev=0.2288
+2026-11-15T02:59:01+00:00 fit_end labels=192 target=LUMO optimizer_success=True fit_seconds=462.8 rmse_ev=0.2887
+2026-11-15T02:59:01+00:00 round_end labels=192 round_seconds=1240.1 cumulative_seconds=2622.6
+2026-11-15T03:17:20+00:00 fit_end labels=256 target=HOMO optimizer_success=True fit_seconds=834.6 rmse_ev=0.2122
+2026-11-15T03:38:32+00:00 fit_end labels=256 target=LUMO optimizer_success=True fit_seconds=1010.6 rmse_ev=0.2458
+2026-11-15T03:38:32+00:00 round_end labels=256 round_seconds=2370.2 cumulative_seconds=4992.8
+2026-11-15T03:38:32+00:00 run_end output=outputs/al_rep/20261115T021519Z_rep6_random

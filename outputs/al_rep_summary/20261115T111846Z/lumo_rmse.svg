@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460">
+<rect width="100%" height="100%" fill="white"/>
+<text x="380.0" y="30" text-anchor="middle" font-family="sans-serif" font-size="18">LUMO RMSE vs labelled molecules</text>
+<line x1="78" y1="350.00" x2="732" y2="350.00" stroke="#e5e7eb"/>
+<text x="68" y="354.00" text-anchor="end" font-family="sans-serif" font-size="11">0</text>
+<line x1="78" y1="291.20" x2="732" y2="291.20" stroke="#e5e7eb"/>
+<text x="68" y="295.20" text-anchor="end" font-family="sans-serif" font-size="11">0.123</text>
+<line x1="78" y1="232.40" x2="732" y2="232.40" stroke="#e5e7eb"/>
+<text x="68" y="236.40" text-anchor="end" font-family="sans-serif" font-size="11">0.246</text>
+<line x1="78" y1="173.60" x2="732" y2="173.60" stroke="#e5e7eb"/>
+<text x="68" y="177.60" text-anchor="end" font-family="sans-serif" font-size="11">0.368</text>
+<line x1="78" y1="114.80" x2="732" y2="114.80" stroke="#e5e7eb"/>
+<text x="68" y="118.80" text-anchor="end" font-family="sans-serif" font-size="11">0.491</text>
+<line x1="78" y1="56.00" x2="732" y2="56.00" stroke="#e5e7eb"/>
+<text x="68" y="60.00" text-anchor="end" font-family="sans-serif" font-size="11">0.614</text>
+<line x1="78" y1="56" x2="78" y2="350" stroke="#374151"/>
+<line x1="78" y1="350" x2="732" y2="350" stroke="#374151"/>
+<text x="78.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">64</text>
+<text x="296.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">128</text>
+<text x="514.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">192</text>
+<text x="732.00" y="372" text-anchor="middle" font-family="sans-serif" font-size="12">256</text>
+<text x="405.00" y="442" text-anchor="middle" font-family="sans-serif" font-size="13">Labelled molecules</text>
+<text transform="translate(20 203.0) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="13">RMSE (eV)</text>
+<polygon points="78.00,87.50 296.00,203.77 514.00,219.17 732.00,232.79 732.00,247.15 514.00,236.57 296.00,229.79 78.00,181.61" fill="#2563eb" fill-opacity="0.15"/>
+<polyline points="78.00,134.56 296.00,216.78 514.00,227.87 732.00,239.97" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="78.00" cy="134.56" r="4" fill="#2563eb"/>
+<circle cx="296.00" cy="216.78" r="4" fill="#2563eb"/>
+<circle cx="514.00" cy="227.87" r="4" fill="#2563eb"/>
+<circle cx="732.00" cy="239.97" r="4" fill="#2563eb"/>
+<line x1="78" y1="390" x2="100" y2="390" stroke="#2563eb" stroke-width="2.5"/>
+<text x="106" y="394" font-family="sans-serif" font-size="11">AL (mean ± 1 SD)</text>
+<polygon points="78.00,87.50 296.00,173.99 514.00,196.93 732.00,218.70 732.00,247.51 514.00,235.66 296.00,217.18 78.00,181.61" fill="#dc2626" fill-opacity="0.15"/>
+<polyline points="78.00,134.56 296.00,195.58 514.00,216.30 732.00,233.11" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="78.00" cy="134.56" r="4" fill="#dc2626"/>
+<circle cx="296.00" cy="195.58" r="4" fill="#dc2626"/>
+<circle cx="514.00" cy="216.30" r="4" fill="#dc2626"/>
+<circle cx="732.00" cy="233.11" r="4" fill="#dc2626"/>
+<line x1="333" y1="390" x2="355" y2="390" stroke="#dc2626" stroke-width="2.5"/>
+<text x="361" y="394" font-family="sans-serif" font-size="11">random (mean ± 1 SD)</text>
+</svg>

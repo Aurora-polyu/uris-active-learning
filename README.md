@@ -77,7 +77,7 @@ Do not add targeted narrow-gap sampling, alternative representations, additional
 | FlowMO 256-molecule pilot | Passed | `docs/flowmo_pilot_256_protocol.md`, `outputs/flowmo_pilot_256/20260928T033231Z_694753cc8226/` |
 | AL-v1 (single repetition, CPU, budgets 64/128/192/256) | Passed as a pipeline validation | `docs/AL_v1_protocol.md`, `outputs/al_v1/20261005T053505Z_53982945f87e/` |
 | UCAIC port check | Reproduced the original AL-v1 selections and final RMSE to four decimal places | [Port-check results](outputs/al_v1/20261114T090849Z_cc305f163ad5/metrics.csv) |
-| Replicated active-learning experiment on HPC | First pair completed, repetitions 2–10 submitted on 2026-11-15 | [Run status](docs/ucaic_run_plan.md) |
+| Replicated active-learning experiment on HPC | Completed all 10 paired repetitions on 2026-11-15 | [Run status](docs/ucaic_run_plan.md) |
 
 Pilot test-set results with 256 training molecules: HOMO RMSE 0.237 eV (95% coverage 0.938), LUMO RMSE 0.214 eV (95% coverage 0.931).
 
@@ -92,9 +92,11 @@ AL-v1 test-set RMSE in eV, one repetition from a shared 64-molecule initial set:
 
 AL-v1 is a single-repetition proof of pipeline. It does not show an advantage for uncertainty-guided sampling, and it supports no conclusion in either direction; that needs repeated initializations.
 
-### Next step
+### Replicated UCAIC results
 
-Once the remaining UCAIC jobs finish, compare AL and random across all ten paired repetitions at each label budget.
+Across 10 paired repetitions on the fixed 648-molecule test set, AL had lower mean RMSE for both targets at 128, 192, and 256 labels. At 256 labels, mean HOMO RMSE was 0.228 eV for AL and 0.245 eV for random (7.1% lower with AL). Mean LUMO RMSE was 0.230 and 0.244 eV, respectively (5.9% lower with AL).
+
+[Summary](outputs/al_rep_summary/20261115T111846Z/summary.csv) · [Per-repetition results](outputs/al_rep_summary/20261115T111846Z/per_rep.csv) · [HOMO learning curve](outputs/al_rep_summary/20261115T111846Z/homo_rmse.svg) · [LUMO learning curve](outputs/al_rep_summary/20261115T111846Z/lumo_rmse.svg)
 
 ## Repository layout
 
@@ -107,7 +109,7 @@ Once the remaining UCAIC jobs finish, compare AL and random across all ten paire
 - `patches/` — FlowMO compatibility patch
 - `docs/` — validation report, compatibility audit, and experiment protocols
 - `tests/` — split, pilot, and AL-v1 contract tests
-- `outputs/` — committed run artifacts for the pilot and AL-v1
+- `outputs/` — committed pilot, AL-v1, and replicated UCAIC results
 - `reference/` — local-only HPC guides and account notes (git-ignored)
 - `AGENTS.md` — guidance for scripts, including the progress-indicator requirement
 
