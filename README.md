@@ -76,7 +76,8 @@ Do not add targeted narrow-gap sampling, alternative representations, additional
 | FlowMO SSK compatibility (Python 3.11, TensorFlow 2.16.1, GPflow 2.9.2) | Patched and smoke-tested | `docs/flowmo_windows_compatibility.md` |
 | FlowMO 256-molecule pilot | Passed | `docs/flowmo_pilot_256_protocol.md`, `outputs/flowmo_pilot_256/20260928T033231Z_694753cc8226/` |
 | AL-v1 (single repetition, CPU, budgets 64/128/192/256) | Passed as a pipeline validation | `docs/AL_v1_protocol.md`, `outputs/al_v1/20261005T053505Z_53982945f87e/` |
-| Replicated active-learning experiment on HPC | Not started | — |
+| UCAIC port check | Reproduced the original AL-v1 selections and final RMSE to four decimal places | [Port-check results](outputs/al_v1/20261114T090849Z_cc305f163ad5/metrics.csv) |
+| Replicated active-learning experiment on HPC | First pair completed, repetitions 2–10 submitted on 2026-11-15 | [Run status](docs/ucaic_run_plan.md) |
 
 Pilot test-set results with 256 training molecules: HOMO RMSE 0.237 eV (95% coverage 0.938), LUMO RMSE 0.214 eV (95% coverage 0.931).
 
@@ -93,7 +94,7 @@ AL-v1 is a single-repetition proof of pipeline. It does not show an advantage fo
 
 ### Next step
 
-Move the experiment to the PolyU UCAIC HPC platform so that replicated runs are feasible; the AL-v1 run took about 3.7 hours on CPU for one repetition.
+Once the remaining UCAIC jobs finish, compare AL and random across all ten paired repetitions at each label budget.
 
 ## Repository layout
 

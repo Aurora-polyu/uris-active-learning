@@ -1,6 +1,8 @@
 # UCAIC run plan — replicated active-learning experiment
 
-Status: **not started**. This is a plan only. No scripts or job files for it exist yet and nothing has been run on UCAIC.
+**Run status, 2026-11-15 at 08:39 HKT.** UCAIC setup and the AL-v1 port check are complete. Repetition 1 finished on 16 cores with a shared set of 64 initial molecules. At 256 labels, HOMO RMSE was 0.2233 eV for AL and 0.2378 eV for random. LUMO RMSE was 0.2326 and 0.2279 eV, respectively. [AL results](../outputs/al_rep/20261114T150247Z_rep1_AL/metrics.csv) · [Random results](../outputs/al_rep/20261114T132554Z_rep1_random/metrics.csv)
+
+PBS jobs 262341–262349 correspond to repetitions 2–10 in order. Repetitions 2–7 had started AL and 8–10 were queued at the time above. Summary job 262350 waits for all nine jobs to finish successfully.
 
 ## 1. Decisions
 
@@ -72,9 +74,9 @@ python scripts/run_al_rep.py --rep 3 --strategy AL
 
 ### Jobs
 
-- One PBS job per (repetition, strategy): 20 jobs on `q2s01`, `nodes=1:ppn=16`, submitted with `qsub -v REP=<r>,STRATEGY=<AL|random>`.
+- Repetition 1 used separate jobs for AL and random. Repetitions 2–10 each use `jobs/al_rep_pair.pbs` to run AL followed by random in a single 16-core allocation with 24 h walltime. Each strategy still writes to its own run folder.
 - Six jobs × 16 cores = 96 cores, inside the 6-job and 104-core limits, so jobs go in waves of six.
-- Rough estimate from the AL-v1 timings: 1–2.5 h per job, all 20 done within about a day. Correct this after the port check.
+- Measured repetition 1 times on 16 cores were about 102 minutes for AL and 80 minutes for random.
 
 ### Summary
 
