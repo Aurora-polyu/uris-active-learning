@@ -110,7 +110,7 @@ Across 10 paired repetitions on the fixed 648-molecule test set, AL had lower me
 - `docs/` — validation report, compatibility audit, and experiment protocols
 - `tests/` — split, pilot, and AL-v1 contract tests
 - `outputs/` — committed pilot, AL-v1, and replicated UCAIC results
-- `reference/` — local-only HPC guides and account notes (git-ignored)
+- `reference/` — local-only papers (incl. the GPML book), dataset sources, and UCAIC guides/notes/job logs (git-ignored)
 - `AGENTS.md` — guidance for scripts, including the progress-indicator requirement
 
 ## AL-v1 reproducibility and execution
