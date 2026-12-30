@@ -16,7 +16,7 @@ Repetition 9 has two random-run folders. Job 262348 completed AL and saved rando
 
 ## 2. UCAIC facts
 
-Taken from the UCAIC guides kept locally in `reference/ucaic/guides/` (git-ignored). Confirm on the cluster before relying on them.
+Taken from the UCAIC guides kept locally in the shared folder `../../../ucaic/guides/`. Confirm on the cluster before relying on them.
 
 - Login host: `ubdaplatform.polyu.edu.hk`, SSH and SFTP on port 22, with NetID and NetPassword. Off campus, connect the Research VPN first.
 - Scheduler: Torque/PBS. Submit with `qsub job.pbs`, check with `qstat -na`. Resources are requested as `#PBS -l nodes=1:ppn=N`.
