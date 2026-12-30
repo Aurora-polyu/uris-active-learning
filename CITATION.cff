@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "uris-active-learning: Uncertainty-Guided Active Learning for 2D Hybrid Perovskite Organic Spacer Frontier Orbitals"
+message: "If you use this workflow or benchmark results, please cite it alongside Lyu et al. (2026) and FlowMO (Griffiths et al., 2020)."
+type: software
+authors:
+  - alias: "Aurora-polyu"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-30"
+repository-code: "https://github.com/Aurora-polyu/uris-active-learning"
+keywords:
+  - active-learning
+  - gaussian-processes
+  - materials-informatics
+  - molecular-property-prediction
+  - perovskites
+  - smiles
