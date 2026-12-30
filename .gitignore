@@ -33,5 +33,6 @@ dist/
 .DS_Store
 Thumbs.db
 
-# Local reference material (HPC guides, account notes)
+# Local reference material and copied raw upstream CSVs
 reference/
+data/raw/*.csv
