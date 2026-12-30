@@ -55,16 +55,26 @@ where the HOMO and LUMO latent uncertainties are on a comparable scale (eV).
 
 ### Replicated results (10 paired repetitions)
 
-Across 10 paired repetitions on the fixed 648-molecule test set, uncertainty-guided active learning achieved lower mean RMSE for both targets at 128, 192, and 256 labels. At 256 labels:
+Across 10 paired repetitions on the fixed 648-molecule test set, uncertainty-guided active learning achieved lower mean RMSE, 2–3× smaller cross-repetition variance, tighter tail errors, and better-calibrated 95% predictive intervals than random sampling. At 256 labels:
 
-- **HOMO mean RMSE:** `0.228 eV` (AL) vs `0.245 eV` (random) — **7.1% lower**
-- **LUMO mean RMSE:** `0.230 eV` (AL) vs `0.244 eV` (random) — **5.9% lower**
+- **HOMO RMSE:** `0.228 ± 0.011 eV` (AL) vs `0.245 ± 0.033 eV` (random) — **7.1% lower mean**, **2.9× smaller SD**, **31% lower max error** (`0.81` vs `1.18 eV`)
+- **LUMO RMSE:** `0.230 ± 0.015 eV` (AL) vs `0.244 ± 0.030 eV` (random) — **5.9% lower mean**, **2.0× smaller SD**, **41% lower max error** (`0.94` vs `1.60 eV`)
+- **95% predictive coverage:** `95.4%` (HOMO) / `95.7%` (LUMO) with AL vs `91.9%` / `94.0%` with random sampling
+- **Derived gap (`LUMO - HOMO` from independent GPRs):** `0.311 ± 0.025 eV` (AL) vs `0.302 ± 0.025 eV` (random)
 
-[Summary CSV](outputs/al_rep_summary/20261115T111846Z/summary.csv) · [Per-repetition CSV](outputs/al_rep_summary/20261115T111846Z/per_rep.csv) · [MAE curve](outputs/al_rep_summary/20261115T111846Z/mae.svg) · [95% coverage curve](outputs/al_rep_summary/20261115T111846Z/coverage_95.svg)
+[Summary CSV](outputs/al_rep_summary/20261115T111846Z/summary.csv) · [Per-repetition CSV](outputs/al_rep_summary/20261115T111846Z/per_rep.csv) · Vector PDFs: [Fig. 1](outputs/figures/fig1_learning_curves.pdf) · [Fig. 2](outputs/figures/fig2_parity_calibration.pdf) · [Fig. 3](outputs/figures/fig3_acquisition_exploration.pdf)
 
-![HOMO RMSE learning curve](outputs/al_rep_summary/20261115T111846Z/homo_rmse.svg)
+#### Figure 1 — Paired learning curves and 95% interval coverage
 
-![LUMO RMSE learning curve](outputs/al_rep_summary/20261115T111846Z/lumo_rmse.svg)
+![Active learning vs random sampling learning curves](outputs/figures/fig1_learning_curves.png)
+
+#### Figure 2 — Prediction parity, uncertainty calibration, and tail-error suppression (256 labels)
+
+![Prediction parity, uncertainty calibration, and tail-error suppression](outputs/figures/fig2_parity_calibration.png)
+
+#### Figure 3 — Mechanism: boundary exploration in HOMO–LUMO space and uncertainty depletion
+
+![Boundary exploration and acquisition uncertainty depletion](outputs/figures/fig3_acquisition_exploration.png)
 
 ### Single-repetition AL-v1 pipeline check
 
@@ -116,6 +126,9 @@ python scripts/run_al_rep.py --rep 1 --strategy AL
 
 # Summarize all completed replicated runs
 python scripts/summarize_al_rep.py
+
+# Regenerate the publication-quality figures (300-DPI PNG + vector PDF)
+python scripts/plot_publication_figures.py
 ```
 
 For strictly enforced AL-v1 frozen-final runs against an explicit Git baseline:
@@ -131,12 +144,12 @@ python scripts/run_al_v1.py --mode frozen-final --reference-commit <commit>
 - `data/processed/` — derived 3,239-molecule dataset (`uris_molecules_v1.csv`)
 - `data/splits/` — frozen pool, test, and 256-molecule pilot identifier lists
 - `data/active_learning/v1/` — frozen AL-v1 manifests, seed ledger, and configurations
-- `scripts/` — database construction, validation, and FlowMO / active-learning runners
+- `scripts/` — database construction, validation, FlowMO / active-learning runners, and figure generation
 - `patches/` — FlowMO TensorFlow 2.16 / GPflow 2.9 compatibility patch
 - `jobs/` — Torque/PBS job scripts for HPC execution
 - `docs/` — validation report, compatibility audit, and experiment protocols
 - `tests/` — split, pilot, and AL-v1 contract tests
-- `outputs/` — committed pilot, AL-v1, and 10-repetition replicated results
+- `outputs/` — committed pilot, AL-v1, 10-repetition replicated results, and publication figures (`outputs/figures/`)
 - `LICENSE` — MIT License for original code and documentation
 
 ## References & Attribution
